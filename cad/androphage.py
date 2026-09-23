@@ -1,18 +1,16 @@
 import os.path
-from os import PathLike
 from copy import copy
+from importlib import resources
+from os import PathLike
 
 import build123d as bd
-from bd_warehouse.fastener import (
-    PanHeadScrew,
-    CounterSunkScrew,
-    HeatSetNut
-    )
-
 import layout
-from components.frame import Frame
+from bd_warehouse.fastener import CounterSunkScrew, HeatSetNut, PanHeadScrew
 from common import *
+from components.frame import Frame
 from parameters import *
+
+import assets
 
 half_names = {Half.LEFT: "Left", Half.RIGHT: "Right"}
 
@@ -23,14 +21,14 @@ class Androphage(bd.BasePartObject):
         self,
         angle: float = 0,
         build: bool = True,
-        parameter_path: PathLike = "cad/androphage.yaml",
+        parameter_path: PathLike = "androphage.yaml",
         main_half: Half = Half.LEFT,
         render_keys: bool = False,
         **kwargs
     ):
         self.main_half = main_half
         self.parameters = layout.set_derived_parameters(
-            load_parameters(parameter_path)
+            load_parameters(resources.files(assets).joinpath(parameter_path))
         )
         self.render_keys = render_keys
         self.angle = max(0, min(angle, 90 + self.parameters.tent_angle))
@@ -201,7 +199,7 @@ class Androphage(bd.BasePartObject):
         component_list.append(trackball_sensor)
         # Battery
         if half in p.Battery.half:
-            from bd_keyboard.src.battery.battery import Battery
+            from bd_keyboard.battery.battery import Battery
             battery_location = sensor_location * bd.Pos(p.Battery.position)
             battery = (
                 battery_location
@@ -238,7 +236,7 @@ class Androphage(bd.BasePartObject):
         # Screen
         if half in p.Screen.half:
             print("    Building Screen.")
-            from bd_keyboard.src.display.nice_view import NiceView
+            from bd_keyboard.display.nice_view import NiceView
             screen_cutout_face = (
                 top_plate
                 .faces()
@@ -257,7 +255,7 @@ class Androphage(bd.BasePartObject):
         # USB-C Port
         if half in p.USBPort.half:
             print("    Building USB-C Port.")
-            from bd_keyboard.src.connector.usb_c import USB_C_Port
+            from bd_keyboard.connector.usb_c import USB_C_Port
             usb_c_port = (
                 layout.usb_c_port_location(
                     self.parameters,
@@ -274,13 +272,13 @@ class Androphage(bd.BasePartObject):
             component_list.append(usb_c_port)
         # Switches & Keycaps
         print("    Building Key Switches and Keycaps.")
-        from bd_keyboard.src.key_switch.choc_v2 import ChocV2
+        from bd_keyboard.key_switch.choc_v2 import ChocV2
         switch = ChocV2(
             upper_color=seq_to_color(p.Switch.color.top),
             lower_color=seq_to_color(p.Switch.color.bottom),
             stem_color=seq_to_color(p.Switch.color.stem)
             )
-        from components.keycap import KeycapSTL, KeycapRow
+        from components.keycap import KeycapRow, KeycapSTL
         keycap_path = os.path.join(
             os.path.dirname(__file__),
             "components",
@@ -427,6 +425,7 @@ class Androphage(bd.BasePartObject):
 
 if __name__ == "__main__":
     from argparse import ArgumentParser
+
     from ocp_vscode import show
     parser = ArgumentParser()
     parser.add_argument(
