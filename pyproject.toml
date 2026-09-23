@@ -11,7 +11,7 @@ dependencies = [
   "bd_warehouse",
   "build123d @ git+https://github.com/gumyr/build123d",
   "bd_keyboard @ git+https://github.com/Silcantar/bd_keyboard",
-  "dataclass_wizard",
+  "dataclass_wizard[yaml]",
   "ocp_vscode"
 ]
 classifiers = [
