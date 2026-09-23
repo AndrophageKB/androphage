@@ -50,6 +50,7 @@ fp-info-cache
 # Exported BOM files
 *.xml
 *.csv
+!cad/assets/keycaps.csv
 
 # Archived Backups (KiCad 6.0)
 **/*-backups/*.zip
