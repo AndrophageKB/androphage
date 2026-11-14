@@ -2,9 +2,9 @@ import os.path
 from enum import IntEnum
 
 import build123d as bd
-
 from common import *
 from parameters import Parameters
+
 
 class KeycapRow(IntEnum):
     THUMB = auto()
@@ -14,15 +14,11 @@ class KeycapRow(IntEnum):
     R4 = auto()
     R5 = auto()
 
+
 class KeycapSTL(Component):
     """Wrapper for Chicago Steno keycap STL files."""
 
-    def __init__(
-        self,
-        row: KeycapRow,
-        parameters: Parameters,
-        **kwargs
-        ):
+    def __init__(self, row: KeycapRow, parameters: Parameters, **kwargs):
         self.row = row
         self.parameters = parameters
         try:
@@ -36,7 +32,7 @@ class KeycapSTL(Component):
         model_row = min(self.row, 6 - self.row)
         mesh = bd.import_stl(
             os.path.join(path, f"Choc_Chicago_Steno_r{model_row}.stl")
-            )
+        )
         return bd.Compound([mesh])
 
     def _joints(self):
@@ -46,18 +42,21 @@ class KeycapSTL(Component):
             to_part=self,
             joint_location=bd.Location(
                 position=(-comp for comp in p.Keycap.offset),
-                orientation=(0, 0, 0 if self.row > 3 else 180)
-                )
-            )
+                orientation=(0, 0, 0 if self.row > 3 else 180),
+            ),
+        )
+
 
 if __name__ == "__main__":
+    import layout
+    import parameters
     from ocp_vscode import show
-    import layout, parameters
+
     p = layout.set_derived_parameters(
         parameters.load_parameters("cad/androphage.yaml")
     )
     keycaps = [
-        bd.Pos(Y=30*i) * KeycapSTL(row=row, parameters=p)
+        bd.Pos(Y=30 * i) * KeycapSTL(row=row, parameters=p)
         for (i, row) in enumerate(KeycapRow)
-        ]
+    ]
     show(keycaps, render_joints=True)

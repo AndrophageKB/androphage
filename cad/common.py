@@ -1,15 +1,13 @@
-import typing
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from enum import Enum, IntFlag, StrEnum, auto
-from math import cos, sin, tan, acos, asin, atan, radians, degrees
-import copy as copy_module
+from math import acos, asin, atan, cos, degrees, radians, sin, tan
 
 import build123d as bd
 
 # Constants for indexing vector components.
-R = 0       # Cylinder Radius
-H = L = 1   # Cylinder Height/Length
+R = 0  # Cylinder Radius
+H = L = 1  # Cylinder Height/Length
 X = 0
 Y = 1
 Z = 2
@@ -19,30 +17,34 @@ BIG = 1000
 EPS = 0.001
 INCH = 25.4
 
+
 def cosd(angle: float) -> float:
     return cos(radians(angle))
+
 
 def sind(angle: float) -> float:
     return sin(radians(angle))
 
+
 def tand(angle: float) -> float:
     return tan(radians(angle))
+
 
 def acosd(x: float) -> float:
     return degrees(acos(x))
 
+
 def asind(x: float) -> float:
     return degrees(asin(x))
+
 
 def atand(x: float) -> float:
     return degrees(atan(x))
 
-def approx_equal(
-    value1: float,
-    value2: float,
-    tolerance: float = EPS
-    ) -> bool:
+
+def approx_equal(value1: float, value2: float, tolerance: float = EPS) -> bool:
     return abs(value2 - value1) <= tolerance
+
 
 # Utility Functions
 def seq_to_color(color_seq: Sequence = []) -> bd.Color:
@@ -57,27 +59,21 @@ def seq_to_color(color_seq: Sequence = []) -> bd.Color:
             return bd.Color(color_seq[0])
         case 2:
             if isinstance(color_seq[0], str) and not color_seq[0].isnumeric():
-                return bd.Color(
-                    name=color_seq[0],
-                    alpha=float(color_seq[1])
-                )
+                return bd.Color(name=color_seq[0], alpha=float(color_seq[1]))
             else:
                 return bd.Color(
-                    color_code=int(color_seq[0]),
-                    alpha=float(color_seq[1])
+                    color_code=int(color_seq[0]), alpha=float(color_seq[1])
                 )
         case 3:
             return bd.Color(
-                red=color_seq[0],
-                green=color_seq[1],
-                blue=color_seq[2]
+                red=color_seq[0], green=color_seq[1], blue=color_seq[2]
             )
         case n if n >= 4:
             return bd.Color(
                 red=color_seq[0],
                 green=color_seq[1],
                 blue=color_seq[2],
-                alpha=color_seq[3]
+                alpha=color_seq[3],
             )
 
 
@@ -94,9 +90,7 @@ def mirror_preserve(
             location = obj.location
             mirrored_obj = bd.Part(
                 children=mirror_preserve(
-                    objects=obj.children,
-                    about=about,
-                    mode=mode
+                    objects=obj.children, about=about, mode=mode
                 )
             )
             (mirrored_obj.label, mirrored_obj.color) = metadata
@@ -112,27 +106,33 @@ def mirror_preserve(
         mirrored_objects.append(mirrored_obj)
     return bd.Part(children=mirrored_objects)
 
-# Datatype Definitions
-vector = {
-    2: tuple[float, float],
-    3: tuple[float, float, float],
-    4: tuple[float, float, float, float]
-}
+
+def vector(dimension: int):
+    match dimension:
+        case 2:
+            return tuple[float, float]
+        case 3:
+            return tuple[float, float, float]
+        case 4:
+            return tuple[float, float, float, float]
+
 
 # Enums
 class Color(Enum):
     black = 0x303030
+
 
 class CutoutType(StrEnum):
     NONE = auto()
     SMALL = auto()
     BIG = auto()
 
+
 class Finger(StrEnum):
     REACH = auto()
     HOME = auto()
     TUCK = auto()
-    TUCK2 = auto() # Not used
+    TUCK2 = auto()  # Not used
     INNER = auto()
     INDEX = auto()
     MIDDLE = auto()
@@ -140,13 +140,16 @@ class Finger(StrEnum):
     PINKY = auto()
     OUTER = auto()
 
+
 class Half(IntFlag):
     LEFT = auto()
     RIGHT = auto()
 
+
 class MagnetShape(StrEnum):
     BAR = auto()
     ROUND = auto()
+
 
 class SpacingType(StrEnum):
     CHOC = auto()
@@ -154,46 +157,46 @@ class SpacingType(StrEnum):
     MX_INCH = auto()
     CUSTOM = auto()
 
+
 # Alignment Shorthands
 AlignLike = (
-    bd.Align
-    | tuple[bd.Align, bd.Align]
-    | tuple[bd.Align, bd.Align, bd.Align]
+    bd.Align | tuple[bd.Align, bd.Align] | tuple[bd.Align, bd.Align, bd.Align]
 )
 
 MIN = bd.Align.MIN
 CENTER = bd.Align.CENTER
 MAX = bd.Align.MAX
 
+
 @dataclass(frozen=True)
 class Align:
-    LeftFrontBottom     = (MIN,     MIN,    MIN)
-    LeftFront           = (MIN,     MIN,    CENTER)
-    LeftFrontTop        = (MIN,     MIN,    MAX)
-    LeftBottom          = (MIN,     CENTER, MIN)
-    Left                = (MIN,     CENTER, CENTER)
-    LeftTop             = (MIN,     CENTER, MAX)
-    LeftBackBottom      = (MIN,     MAX,    MIN)
-    LeftBack            = (MIN,     MAX,    CENTER)
-    LeftBackTop         = (MIN,     MAX,    MAX)
-    FrontBottom         = (CENTER,  MIN,    MIN)
-    Front               = (CENTER,  MIN,    CENTER)
-    FrontTop            = (CENTER,  MIN,    MAX)
-    Bottom              = (CENTER,  CENTER, MIN)
-    Center              = (CENTER,  CENTER, CENTER)
-    Top                 = (CENTER,  CENTER, MAX)
-    BackBottom          = (CENTER,  MAX,    MIN)
-    Back                = (CENTER,  MAX,    CENTER)
-    BackTop             = (CENTER,  MAX,    MAX)
-    RightFrontBottom    = (MAX,     MIN,    MIN)
-    RightFront          = (MAX,     MIN,    CENTER)
-    RightFrontTop       = (MAX,     MIN,    MAX)
-    RightBottom         = (MAX,     CENTER, MIN)
-    Right               = (MAX,     CENTER, CENTER)
-    RightTop            = (MAX,     CENTER, MAX)
-    RightBackBottom     = (MAX,     MAX,    MIN)
-    RightBack           = (MAX,     MAX,    CENTER)
-    RightBackTop        = (MAX,     MAX,    MAX)
+    LeftFrontBottom = (MIN, MIN, MIN)
+    LeftFront = (MIN, MIN, CENTER)
+    LeftFrontTop = (MIN, MIN, MAX)
+    LeftBottom = (MIN, CENTER, MIN)
+    Left = (MIN, CENTER, CENTER)
+    LeftTop = (MIN, CENTER, MAX)
+    LeftBackBottom = (MIN, MAX, MIN)
+    LeftBack = (MIN, MAX, CENTER)
+    LeftBackTop = (MIN, MAX, MAX)
+    FrontBottom = (CENTER, MIN, MIN)
+    Front = (CENTER, MIN, CENTER)
+    FrontTop = (CENTER, MIN, MAX)
+    Bottom = (CENTER, CENTER, MIN)
+    Center = (CENTER, CENTER, CENTER)
+    Top = (CENTER, CENTER, MAX)
+    BackBottom = (CENTER, MAX, MIN)
+    Back = (CENTER, MAX, CENTER)
+    BackTop = (CENTER, MAX, MAX)
+    RightFrontBottom = (MAX, MIN, MIN)
+    RightFront = (MAX, MIN, CENTER)
+    RightFrontTop = (MAX, MIN, MAX)
+    RightBottom = (MAX, CENTER, MIN)
+    Right = (MAX, CENTER, CENTER)
+    RightTop = (MAX, CENTER, MAX)
+    RightBackBottom = (MAX, MAX, MIN)
+    RightBack = (MAX, MAX, CENTER)
+    RightBackTop = (MAX, MAX, MAX)
 
 
 # Classes
@@ -202,6 +205,7 @@ class Component(bd.BasePartObject):
     setting the part"s color and declares a stub method for building
     the part that should be defined by subclasses.
     """
+
     def __init__(
         self,
         build: bool = True,
@@ -209,7 +213,7 @@ class Component(bd.BasePartObject):
         label: str = None,
         mirror: bool = False,
         about: bd.Plane = bd.Plane.YZ,
-        **kwargs
+        **kwargs,
     ):
         self.mirror = mirror
         self.about = about
@@ -218,10 +222,7 @@ class Component(bd.BasePartObject):
                 part = self._build_mirrored()
             else:
                 part = self._build()
-            super().__init__(
-                part=part,
-                **kwargs
-            )
+            super().__init__(part=part, **kwargs)
         else:
             part = None
         if label is not None:
@@ -235,7 +236,7 @@ class Component(bd.BasePartObject):
     def _build(self) -> bd.Part:
         raise NotImplementedError(
             "The _build method has not been implemented for this component."
-            )
+        )
 
     def _build_mirrored(self) -> bd.Part:
         part = self._build()
@@ -271,8 +272,8 @@ class KeyLocation(bd.Location):
         row: int,
         connect: int = 0,
         cutout: bool = False,
-        **kwargs
-        ):
+        **kwargs,
+    ):
         self.row = row
         self.connect = connect
         self.cutout = cutout
@@ -296,29 +297,25 @@ class Tube(bd.BasePartObject):
         radius_inner: float,
         height_: float,
         align: AlignLike = Align.Center,
-        **kwargs
+        **kwargs,
     ):
         self.radius_outer = radius_outer
         self.radius_inner = radius_inner
         self.height_ = height_
         self.align = align
         with bd.BuildPart() as bp:
-            outer = bd.Cylinder(
-                radius_outer,
-                height_,
-                align=align
-            )
+            outer = bd.Cylinder(radius_outer, height_, align=align)
             with bd.Locations(bp.part.center()):
                 bd.Cylinder(
                     radius_inner,
                     height_,
                     align=Align.Center,
-                    mode=bd.Mode.SUBTRACT
+                    mode=bd.Mode.SUBTRACT,
                 )
         super().__init__(bp.part, align=align, **kwargs)
 
-class CenterPie(bd.BaseSketchObject):
 
+class CenterPie(bd.BaseSketchObject):
     _applies_to = [bd.BuildSketch._tag]
 
     def __init__(
@@ -342,19 +339,15 @@ class CenterPie(bd.BaseSketchObject):
             center=center,
             radius=radius,
             start_angle=start_angle,
-            arc_size=arc_size
+            arc_size=arc_size,
         )
-        face = bd.make_face([
-            arc,
-            bd.Line(
-                arc.start_point(),
-                center
-            ),
-            bd.Line(
-                center,
-                arc.end_point()
-            )
-        ])
+        face = bd.make_face(
+            [
+                arc,
+                bd.Line(arc.start_point(), center),
+                bd.Line(center, arc.end_point()),
+            ]
+        )
 
         super().__init__(face, rotation=0, mode=mode)
 
@@ -391,6 +384,8 @@ class Circle(bd.BaseSketchObject):
         face = (
             bd.Face(bd.Wire.make_circle(radius))
             if arc_size == 360.0
-            else bd.Face.revolve(bd.Edge.make_line((radius, 0), (0, 0)), arc_size, bd.Axis.Z)
+            else bd.Face.revolve(
+                bd.Edge.make_line((radius, 0), (0, 0)), arc_size, bd.Axis.Z
+            )
         )
         super().__init__(face, 0, self.align, mode)

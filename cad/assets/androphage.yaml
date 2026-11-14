@@ -16,7 +16,7 @@ Print:
   wall_thickness: &wall_thickness 2
   min_wall_thickness: &min_wall_thickness 1
 Columns:
-# Spread and Stagger are measured in key spacing units (u).
+  # Spread and Stagger are measured in key spacing units (u).
   # Thumb columns
   reach:
     cutout: true
@@ -382,7 +382,7 @@ Battery:
   visible: true
   color: *silver
   half: 2 # 0 = neither, 1 = left, 2 = right, 3 = both
-# 401230 LiPo 120mAh
+  # 401230 LiPo 120mAh
   fillet_radius: 1
   position: [-2.0, 2.2, 11.05]
   size: [12, 30, 4.0]
@@ -391,19 +391,17 @@ CenterBlock:
   visible: true
   # 47 degrees for the BTU Z angle adds a bit of clearance for the sensor
   # without significantly affecting the stability of the trackball.
-  btu_angles: [ 0, 63, 47 ]
+  btu_angles: [0, 63, 47]
   color: *black
-  rib_size: [ 2, 2 ]
-  screw_offsets: [
-    [7, 0],
-  ]
+  rib_size: [2, 2]
+  screw_offsets: [[7, 0]]
   trackball_cutout_radius: 5
   wall_thickness: *wall_thickness
 Desk:
   visible: true
   color: *clear
-  size: [ 300, 200, 1 ]
-  position: [ 0, 0, -40 ]
+  size: [300, 200, 1]
+  position: [0, 0, -40]
 Eye:
   visible: true
   color: *brass
@@ -453,14 +451,28 @@ Keycap:
   offset: [0, 0, 3]
   profile: *Chicago_Steno
   rows: [
-    2,              # Thumb inner column
-    2,  1,          # Thumb home column
-    2,              # Thumb outer
-        4,  3,  2,  # Index inner
-    2,  4,  3,  2,  # Index
-    5,  4,  3,  2,  # Middle
-    5,  4,  3,  2,  # Ring
-        4,  3,  2   # Pinky
+      2, # Thumb inner column
+      2,
+      1, # Thumb home column
+      2, # Thumb outer
+      4,
+      3,
+      2, # Index inner
+      2,
+      4,
+      3,
+      2, # Index
+      5,
+      4,
+      3,
+      2, # Middle
+      5,
+      4,
+      3,
+      2, # Ring
+      4,
+      3,
+      2, # Pinky
     ]
   spacing: *Choc
 LED:
@@ -471,7 +483,7 @@ LED:
   hole_radius: 0.2
   hole_shape: square #[ square, circle ]
   hole_size: 3
-  hole_spacing: [ 4.5, 0 ]
+  hole_spacing: [4.5, 0]
   position_y: -13
 Magnet:
   visible: true
@@ -483,12 +495,12 @@ Magnet:
 MagneticConnector:
   visible: true
   color: *black
-  lip: [ 1.0, 28.5, 8.0 ]
+  lip: [1.0, 28.5, 8.0]
   lip_offset: 1.0
   pcb_position: 10
   pcb_size: [*pcb_thickness, 42, 12]
   position: [0, 30.5, -9.5]
-  size: [ 4.7, 26.5, 6.0 ]
+  size: [4.7, 26.5, 6.0]
   screw: *M2
   screw_offset: 18.5 # VIK small module
 Plates:
@@ -519,7 +531,7 @@ Plates:
     chip_position: [0, 2]
     chip_width: 28
     clearance: 0.5 # Must be less than Frame.lip_depth
-    color: *black     # Nylon
+    color: *black # Nylon
     edge: 4.5
     radius_outer: 2
     skirt_thickness: *min_wall_thickness
@@ -567,8 +579,8 @@ TrackballSensor:
   visible: true
   color:
   angle: 52
-  bottom_chip_size: [ 13, 4, 1 ]
-  chip_size: [ 10.9, 16.2, 1.65 ]
+  bottom_chip_size: [13, 4, 1]
+  chip_size: [10.9, 16.2, 1.65]
   clearance: 2.4
   holder_height: 16
   holder_thickness: 5
@@ -576,9 +588,9 @@ TrackballSensor:
   hole_size: 5
   hook_angle: 10
   hook_thickness: 1
-  lens_size: [ 8.6, 16.96, 3.4 ]
+  lens_size: [8.6, 16.96, 3.4]
   optical_center: 2.52 # Distance from center of lens to optical center.
-  pcb_size: [ 15, 32, *pcb_thickness ]
+  pcb_size: [15, 32, *pcb_thickness]
   screw: *M2
   screw_position: [0, -13]
 USBPort:

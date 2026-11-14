@@ -1,9 +1,7 @@
-import typing
-
 import build123d as bd
-
 from common import *
 from parameters import Parameters
+
 
 class TrackballSensor(Component):
     """Pixart PMW3610 trackball sensor with PCB and lens."""
@@ -13,8 +11,8 @@ class TrackballSensor(Component):
         parameters: Parameters,
         label: str = "Trackball Sensor",
         mode: bd.Mode = bd.Mode.ADD,
-        **kwargs
-        ):
+        **kwargs,
+    ):
         self.parameters = parameters
         self.mode = mode
         super().__init__(label=label, color=None, mode=mode, **kwargs)
@@ -24,58 +22,42 @@ class TrackballSensor(Component):
         ps = self.parameters.TrackballSensor
         components: list[bd.Part] = []
         lens_location = bd.Pos(0, ps.optical_center, ps.clearance)
-        lens =(
-            lens_location
-            * bd.Box(*ps.lens_size, align=Align.Bottom)
-            )
+        lens = lens_location * bd.Box(*ps.lens_size, align=Align.Bottom)
         lens.color = ("White", 0.3)
         lens.label = "Lens"
         components.append(lens)
         pcb_location = bd.Pos(0, 0, ps.clearance + ps.lens_size[2])
-        pcb = (
-            pcb_location
-            * bd.Box(*ps.pcb_size, align=Align.Bottom)
-            )
-        self.screw_location = (
-            pcb_location
-            * bd.Pos(*p.TrackballSensor.screw_position, ps.pcb_size[Z])
-            )
-        pcb -= (
-            self.screw_location
-            * bd.Hole(
-                radius=p.TrackballSensor.screw.hole_diameter/2,
-                depth=BIG
-                )
-            )
+        pcb = pcb_location * bd.Box(*ps.pcb_size, align=Align.Bottom)
+        self.screw_location = pcb_location * bd.Pos(
+            *p.TrackballSensor.screw_position, ps.pcb_size[Z]
+        )
+        pcb -= self.screw_location * bd.Hole(
+            radius=p.TrackballSensor.screw.hole_diameter / 2, depth=BIG
+        )
         pcb.color = seq_to_color(p.Plates.PCB.color)
         pcb.label = "PCB"
         components.append(pcb)
-        chip = (
-            bd.Pos(
-                lens.faces().sort_by(bd.Axis.Z)[-1].center()
-                + (0, 0, ps.pcb_size[2])
-                )
-            * bd.Box(*ps.chip_size, align=Align.Bottom)
-            )
+        chip = bd.Pos(
+            lens.faces().sort_by(bd.Axis.Z)[-1].center()
+            + (0, 0, ps.pcb_size[2])
+        ) * bd.Box(*ps.chip_size, align=Align.Bottom)
         chip.color = Color.black.value
         chip.label = "PMW3610"
         components.append(chip)
         if self.mode == bd.Mode.SUBTRACT:
             cutter = bd.Cylinder(
-                radius=ps.hole_size/2,
-                height=ps.clearance,
-                align=Align.Bottom
-                )
+                radius=ps.hole_size / 2, height=ps.clearance, align=Align.Bottom
+            )
             cutter += (
                 pcb_location
                 * bd.Pos(Z=p.TrackballSensor.pcb_size[2])
                 * bd.Pos(*p.TrackballSensor.screw_position)
                 * bd.Cylinder(
-                    radius=p.Insert.hole_diameter/2,
+                    radius=p.Insert.hole_diameter / 2,
                     height=p.Insert.hole_depth + p.TrackballSensor.pcb_size[2],
-                    align=Align.Top
-                    )
+                    align=Align.Top,
                 )
+            )
             cutter += (
                 lens_location
                 * bd.Pos(Z=ps.lens_size[Z])
@@ -83,9 +65,9 @@ class TrackballSensor(Component):
                     length=ps.chip_size[X] + 3,
                     width=ps.chip_size[Y],
                     height=1,
-                    align=Align.Top
-                    )
+                    align=Align.Top,
                 )
+            )
             cutter.color = ("Yellow", 0.3)
             cutter.label = "Cutter"
             components.append(cutter)
@@ -93,17 +75,16 @@ class TrackballSensor(Component):
 
     def _joints(self):
         bd.RigidJoint(
-            label="panhead",
-            to_part=self,
-            joint_location=self.screw_location
-            )
+            label="panhead", to_part=self, joint_location=self.screw_location
+        )
 
 
 if __name__ == "__main__":
-    from ocp_vscode import show
     from androphage import Androphage
+    from ocp_vscode import show
+
     androphage = Androphage(build=False)
     show(
         TrackballSensor(androphage.parameters, mode=bd.Mode.SUBTRACT),
-        render_joints=True
-        )
+        render_joints=True,
+    )

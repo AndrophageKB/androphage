@@ -1,16 +1,12 @@
-import typing
 from dataclasses import dataclass
 from os import PathLike
 
 import build123d as bd
-try:
-    from dataclass_wizard import YAMLWizard
-except ImportError:
-    from dataclass_wizard.mixins.yaml import YAMLWizard
-
-from common import Half, MagnetShape, vector, cosd, tand
+from common import Half, MagnetShape, vector
+from dataclass_wizard.mixins.yaml import YAMLWizard
 
 Color = int | str | list[str, float] | list[int, float] | None
+
 
 @dataclass
 class Column:
@@ -23,12 +19,15 @@ class Column:
     spread: float = 1
     stagger: float = 0
 
+
 Columns = dict[str, Column]
+
 
 @dataclass
 class Component:
     visible: bool
     color: Color
+
 
 @dataclass
 class Base(Component):
@@ -39,12 +38,14 @@ class Base(Component):
     waist_point: vector[3]
     wall_thickness: float
 
+
 @dataclass
 class Battery(Component):
     fillet_radius: float
     half: Half
     position: vector[3]
     size: vector[3]
+
 
 @dataclass
 class BTU(Component):
@@ -58,6 +59,7 @@ class BTU(Component):
     housing_height: float
     model: str
 
+
 @dataclass
 class CenterBlock(Component):
     btu_angles: vector[3]
@@ -66,16 +68,19 @@ class CenterBlock(Component):
     trackball_cutout_radius: float
     wall_thickness: float
 
+
 @dataclass
 class Desk(Component):
     size: vector[3]
     position: vector[3]
+
 
 @dataclass
 class Eye(Component):
     pupil_size: vector[2]
     position: vector[3]
     size: vector[2]
+
 
 @dataclass
 class Frame(Component):
@@ -86,6 +91,7 @@ class Frame(Component):
     notch_depth: float
     screw_count: int
     thickness: float
+
 
 @dataclass
 class Hinge(Component):
@@ -103,6 +109,7 @@ class Hinge(Component):
     taper_pin_position: float
     thickness: float
 
+
 @dataclass
 class Insert(Component):
     diameter: float
@@ -111,9 +118,11 @@ class Insert(Component):
     hole_depth: float
     wall_thickness: float
 
+
 @dataclass
 class KeycapProfile:
     height: float
+
 
 @dataclass
 class Keycap(Component):
@@ -122,12 +131,14 @@ class Keycap(Component):
     rows: list[int]
     spacing: vector[2]
 
+
 @dataclass
 class Magnet(Component):
     fillet_radius: float
     positions: list[vector[3]]
     shape: MagnetShape
     size: vector[2]
+
 
 @dataclass
 class MagneticConnector(Component):
@@ -139,19 +150,23 @@ class MagneticConnector(Component):
     screw_offset: float
     size: vector[3]
 
+
 @dataclass
 class Plate(Component):
     radius_outer: float
     add_center: bool
     thickness: float
 
+
 @dataclass
 class PCB(Plate):
     clearance: float
 
+
 @dataclass
 class BottomPlate(Plate):
     clearance: float
+
 
 @dataclass
 class SwitchPlate(Plate):
@@ -164,6 +179,7 @@ class SwitchPlate(Plate):
     edge: float
     skirt_thickness: float
 
+
 @dataclass
 class TopPlate(Plate):
     center_radius: float
@@ -173,6 +189,7 @@ class TopPlate(Plate):
     skirt_thickness: float
     thumb_cutout_fillet: bool
 
+
 @dataclass
 class Plates:
     Bottom: BottomPlate
@@ -180,11 +197,13 @@ class Plates:
     Switch: SwitchPlate
     Top: TopPlate
 
+
 @dataclass
 class PrintParameters:
     overhang_angle: float
     wall_thickness: float
     min_wall_thickness: float
+
 
 @dataclass
 class Screen(Component):
@@ -202,6 +221,7 @@ class Screen(Component):
     position: float
     size: vector[3]
 
+
 @dataclass
 class Screw(Component):
     counter_sink_diameter: float
@@ -213,11 +233,13 @@ class Screw(Component):
     hole_diameter: float
     minor_diameter: float
 
+
 @dataclass
 class Screws:
     M2: Screw
     M3: Screw
     M4: Screw
+
 
 @dataclass
 class SwitchColor:
@@ -225,12 +247,14 @@ class SwitchColor:
     stem: Color
     top: Color
 
+
 @dataclass
 class SwitchHeight:
     stem: float
     upper: float
     lower: float
     legs: float
+
 
 @dataclass
 class SwitchModel:
@@ -241,16 +265,19 @@ class SwitchModel:
     plate_thickness: float
     radius: float
 
+
 @dataclass
 class Switch(Component):
     color: SwitchColor
     model: SwitchModel
+
 
 @dataclass
 class Trackball(Component):
     diameter: float
     position_y: float
     clearance: float
+
 
 @dataclass
 class TrackballSensor(Component):
@@ -269,6 +296,7 @@ class TrackballSensor(Component):
     screw: Screw
     screw_position: vector[2]
 
+
 @dataclass
 class USBPort(Component):
     cut_size: vector[3]
@@ -281,6 +309,7 @@ class USBPort(Component):
     thickness: float
     tongue_size: vector[3]
     tongue_radius: float
+
 
 @dataclass
 class Parameters(YAMLWizard):
