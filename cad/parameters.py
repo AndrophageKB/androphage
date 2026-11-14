@@ -1,11 +1,10 @@
 from dataclasses import dataclass
 from os import PathLike
 
-import build123d as bd
-from common import Half, MagnetShape, vector
+from common import Half, MagnetShape, vector2, vector3
 from dataclass_wizard.mixins.yaml import YAMLWizard
 
-Color = int | str | list[str, float] | list[int, float] | None
+Color = int | str | tuple[str, float] | tuple[int, float] | None
 
 
 @dataclass
@@ -13,7 +12,7 @@ class Column:
     connect: int = 0
     cutout: bool = False
     keys: int = 1
-    shift: vector[2] = (0, 0)
+    shift: vector2 = (0, 0)
     skip: bool = False
     splay: float = 0
     spread: float = 1
@@ -30,12 +29,31 @@ class Component:
 
 
 @dataclass
+class Screw(Component):
+    counter_sink_diameter: float
+    diameter: float
+    drive_depth: float
+    drive_width: float
+    head_diameter: float
+    head_angle: float
+    hole_diameter: float
+    minor_diameter: float
+
+
+@dataclass
+class Screws:
+    M2: Screw
+    M3: Screw
+    M4: Screw
+
+
+@dataclass
 class Base(Component):
     foot_length: float
     foot_width: float
     opening_clearance: float
     trackball_case_round: bool
-    waist_point: vector[3]
+    waist_point: vector3
     wall_thickness: float
 
 
@@ -43,8 +61,8 @@ class Base(Component):
 class Battery(Component):
     fillet_radius: float
     half: Half
-    position: vector[3]
-    size: vector[3]
+    position: vector3
+    size: vector3
 
 
 @dataclass
@@ -62,24 +80,24 @@ class BTU(Component):
 
 @dataclass
 class CenterBlock(Component):
-    btu_angles: vector[3]
-    rib_size: vector[2]
-    screw_offsets: list[vector[2]]
+    btu_angles: vector3
+    rib_size: vector2
+    screw_offsets: list[vector2]
     trackball_cutout_radius: float
     wall_thickness: float
 
 
 @dataclass
 class Desk(Component):
-    size: vector[3]
-    position: vector[3]
+    size: vector3
+    position: vector3
 
 
 @dataclass
 class Eye(Component):
-    pupil_size: vector[2]
-    position: vector[3]
-    size: vector[2]
+    pupil_size: vector2
+    position: vector3
+    size: vector2
 
 
 @dataclass
@@ -126,29 +144,29 @@ class KeycapProfile:
 
 @dataclass
 class Keycap(Component):
-    offset: vector[3]
+    offset: vector3
     profile: KeycapProfile
     rows: list[int]
-    spacing: vector[2]
+    spacing: vector2
 
 
 @dataclass
 class Magnet(Component):
     fillet_radius: float
-    positions: list[vector[3]]
+    positions: list[vector3]
     shape: MagnetShape
-    size: vector[2]
+    size: vector2
 
 
 @dataclass
 class MagneticConnector(Component):
-    lip: vector[3]
+    lip: vector3
     lip_offset: float
-    pcb_size: vector[3]
-    position: vector[3]
+    pcb_size: vector3
+    position: vector3
     screw: Screw
     screw_offset: float
-    size: vector[3]
+    size: vector3
 
 
 @dataclass
@@ -170,10 +188,10 @@ class BottomPlate(Plate):
 
 @dataclass
 class SwitchPlate(Plate):
-    button_position: vector[2]
+    button_position: vector2
     button_rotation: float
-    button_size: vector[2]
-    chip_position: vector[2]
+    button_size: vector2
+    chip_position: vector2
     chip_width: float
     clearance: float
     edge: float
@@ -208,37 +226,18 @@ class PrintParameters:
 @dataclass
 class Screen(Component):
     bezel: float
-    chip_size: vector[3]
+    chip_size: vector3
     clearance: float
-    display_area: vector[2]
+    display_area: vector2
     fillet_radius: float
     half: Half
     hole_count: int
     hole_id: float
     hole_od: float
     hole_spacing: float
-    pcb_size: vector[3]
+    pcb_size: vector3
     position: float
-    size: vector[3]
-
-
-@dataclass
-class Screw(Component):
-    counter_sink_diameter: float
-    diameter: float
-    drive_depth: float
-    drive_width: float
-    head_diameter: float
-    head_angle: float
-    hole_diameter: float
-    minor_diameter: float
-
-
-@dataclass
-class Screws:
-    M2: Screw
-    M3: Screw
-    M4: Screw
+    size: vector3
 
 
 @dataclass
@@ -258,7 +257,7 @@ class SwitchHeight:
 
 @dataclass
 class SwitchModel:
-    cutout: vector[2]
+    cutout: vector2
     height: SwitchHeight
     max_travel: float
     name: str
@@ -282,32 +281,32 @@ class Trackball(Component):
 @dataclass
 class TrackballSensor(Component):
     angle: float
-    bottom_chip_size: vector[3]
-    chip_size: vector[3]
+    bottom_chip_size: vector3
+    chip_size: vector3
     clearance: float
     holder_height: float
     holder_thickness: float
     hole_size: float
     hook_angle: float
     hook_thickness: float
-    lens_size: vector[3]
+    lens_size: vector3
     optical_center: float
-    pcb_size: vector[3]
+    pcb_size: vector3
     screw: Screw
-    screw_position: vector[2]
+    screw_position: vector2
 
 
 @dataclass
 class USBPort(Component):
-    cut_size: vector[3]
+    cut_size: vector3
     cut_radius: float
     half: Half
     inside_depth: float
-    position: vector[3]
+    position: vector3
     radius: float
-    size: vector[3]
+    size: vector3
     thickness: float
-    tongue_size: vector[3]
+    tongue_size: vector3
     tongue_radius: float
 
 
@@ -340,9 +339,9 @@ class Parameters(YAMLWizard):
     USBPort: USBPort
 
 
-def load_parameters(parameter_path: PathLike) -> Parameters:
+def load_parameters(parameter_path: PathLike | str) -> Parameters:
     """Load parameters from a YAML file."""
-    return Parameters.from_yaml_file(parameter_path)
+    return Parameters.from_yaml_file(parameter_path)  # ty: ignore[invalid-explicit-return]
 
 
 if __name__ == "__main__":

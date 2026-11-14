@@ -1,4 +1,3 @@
-import typing
 from collections.abc import Sequence
 
 import build123d as bd

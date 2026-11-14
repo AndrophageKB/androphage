@@ -152,7 +152,7 @@ class Base(Component):
                 label=f"insert_{i}",
                 to_part=self,
                 joint_location=(
-                    location.mirror(self.about) if self.mirror else location
+                    location.mirror(self.about) if self.mirror_ else location
                 ),
             )
 

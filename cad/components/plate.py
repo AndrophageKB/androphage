@@ -220,7 +220,7 @@ class Plate(Component):
                         to_part=self,
                         joint_location=(
                             location.mirror(self.about)
-                            if self.mirror
+                            if self.mirror_
                             else location
                         ),
                     )
@@ -230,7 +230,7 @@ class Plate(Component):
                     bd.Pos(
                         self.front_center_location.mirror(bd.Plane.YZ).center()
                     )
-                    if self.mirror
+                    if self.mirror_
                     else self.front_center_location
                 )
                 joint_locations = (
@@ -238,10 +238,10 @@ class Plate(Component):
                         location.mirror(bd.Plane.YZ)
                         for location in self.switch_locations.locations
                     ]
-                    if self.mirror
+                    if self.mirror_
                     else self.switch_locations.locations
                 )
-                rotation = bd.Rot(Z=180) if self.mirror else bd.Rot(Z=0)
+                rotation = bd.Rot(Z=180) if self.mirror_ else bd.Rot(Z=0)
                 for location in joint_locations:
                     bd.RigidJoint(
                         label=f"switch_{i}",

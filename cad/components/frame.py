@@ -145,7 +145,7 @@ class Frame(Component):
                 to_part=self,
                 joint_location=(
                     location.mirror(self.about) * bd.Rot(X=180)
-                    if self.mirror
+                    if self.mirror_
                     else location * bd.Rot(X=180)
                 ),
             )

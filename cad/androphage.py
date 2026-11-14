@@ -22,14 +22,14 @@ class Androphage(bd.BasePartObject):
         self,
         angle: float = 0,
         build: bool = True,
-        parameter_path: PathLike = "androphage.yaml",
+        parameter_path: PathLike | str = "androphage.yaml",
         main_half: Half = Half.LEFT,
         render_keys: bool = False,
         **kwargs,
     ):
         self.main_half = main_half
         self.parameters = layout.set_derived_parameters(
-            load_parameters(resources.files(assets).joinpath(parameter_path))
+            load_parameters(str(resources.files(assets).joinpath(parameter_path)))
         )
         self.render_keys = render_keys
         self.angle = max(0, min(angle, 90 + self.parameters.tent_angle))
@@ -52,7 +52,6 @@ class Androphage(bd.BasePartObject):
         trackball.label = "Trackball"
         # Base
         print("Building Base.")
-        from components.base import Base
 
         left_base = self._build_base(half=Half.LEFT)
         right_base = self._build_base(half=Half.RIGHT)
@@ -61,7 +60,7 @@ class Androphage(bd.BasePartObject):
             children=[left_half, right_half, left_base, right_base, trackball],
         )
 
-    def _build_base(self, half: Half.LEFT) -> bd.Part:
+    def _build_base(self, half: Half = Half.LEFT) -> bd.Part:
         p = self.parameters
         mirror = half == Half.RIGHT
         direction = 1 if mirror else -1

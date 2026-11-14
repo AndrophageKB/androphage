@@ -195,7 +195,7 @@ class CenterBlock(Component):
                 label=f"insert_hinge_{i}",
                 to_part=self,
                 joint_location=(
-                    location.mirror(self.about) if self.mirror else location
+                    location.mirror(self.about) if self.mirror_ else location
                 ),
             )
         for i, location in enumerate(self.magnetic_connector_screw_locations):
@@ -203,7 +203,7 @@ class CenterBlock(Component):
                 label=f"insert_mc_{i}",
                 to_part=self,
                 joint_location=(
-                    location.mirror(self.about) if self.mirror else location
+                    location.mirror(self.about) if self.mirror_ else location
                 ),
             )
         for i, location in enumerate(self.screw_locations):
@@ -212,7 +212,7 @@ class CenterBlock(Component):
                 to_part=self,
                 joint_location=(
                     location.mirror(self.about) * bd.Rot(X=180)
-                    if self.mirror
+                    if self.mirror_
                     else location * bd.Rot(X=180)
                 ),
             )
@@ -230,7 +230,7 @@ class CenterBlock(Component):
             to_part=self,
             joint_location=(
                 sensor_screw_location.mirror(self.about)
-                if self.mirror
+                if self.mirror_
                 else sensor_screw_location
             ),
         )

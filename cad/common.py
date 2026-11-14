@@ -54,7 +54,7 @@ def seq_to_color(color_seq: Sequence = []) -> bd.Color:
         return bd.Color(color_seq)
     match len(color_seq):
         case 0:
-            return bd.Color()
+            return bd.Color()  # ty: ignore[no-matching-overload]
         case 1:
             return bd.Color(color_seq[0])
         case 2:
@@ -62,13 +62,13 @@ def seq_to_color(color_seq: Sequence = []) -> bd.Color:
                 return bd.Color(name=color_seq[0], alpha=float(color_seq[1]))
             else:
                 return bd.Color(
-                    color_code=int(color_seq[0]), alpha=float(color_seq[1])
+                    color_code=int(color_seq[0]), alpha=color_seq[1]
                 )
         case 3:
             return bd.Color(
                 red=color_seq[0], green=color_seq[1], blue=color_seq[2]
             )
-        case n if n >= 4:
+        case _:  # n if n >= 4
             return bd.Color(
                 red=color_seq[0],
                 green=color_seq[1],
@@ -78,13 +78,17 @@ def seq_to_color(color_seq: Sequence = []) -> bd.Color:
 
 
 def mirror_preserve(
-    objects: bd.MirrorType | Iterable[bd.MirrorType] | None = None,
+    objects: bd.MirrorType | Iterable[bd.MirrorType],
     about: bd.Plane = bd.Plane.XZ,
     mode: bd.Mode = bd.Mode.ADD,
 ) -> list[bd.MirrorType]:
     """Wrapper for build123d.mirror that preserves object metadata."""
+    object_list: list[bd.MirrorType] = (
+        list(objects) if isinstance(objects, Iterable) else [objects]
+    )  # ty: ignore[invalid-assignment]
+    obj: bd.MirrorType
     mirrored_objects: list[bd.MirrorType] = []
-    for obj in objects:
+    for obj in object_list:
         if len(obj.children) > 0:
             metadata = (obj.label, obj.color)
             location = obj.location
@@ -104,17 +108,12 @@ def mirror_preserve(
             mirrored_obj = bd.mirror(obj, about=about, mode=mode)
             (mirrored_obj.label, mirrored_obj.color) = metadata
         mirrored_objects.append(mirrored_obj)
-    return bd.Part(children=mirrored_objects)
+    return mirrored_objects
 
 
-def vector(dimension: int):
-    match dimension:
-        case 2:
-            return tuple[float, float]
-        case 3:
-            return tuple[float, float, float]
-        case 4:
-            return tuple[float, float, float, float]
+vector2 = tuple[float, float]
+vector3 = tuple[float, float, float]
+vector4 = tuple[float, float, float, float]
 
 
 # Enums
@@ -210,15 +209,15 @@ class Component(bd.BasePartObject):
         self,
         build: bool = True,
         color: bd.ColorLike = "CornflowerBlue",
-        label: str = None,
+        label: str | None = None,
         mirror: bool = False,
         about: bd.Plane = bd.Plane.YZ,
         **kwargs,
     ):
-        self.mirror = mirror
+        self.mirror_ = mirror
         self.about = about
         if build:
-            if self.mirror:
+            if self.mirror_:
                 part = self._build_mirrored()
             else:
                 part = self._build()
@@ -246,13 +245,13 @@ class Component(bd.BasePartObject):
                 metadata = (child.color, child.label)
                 child_mirrored = bd.mirror(child, about=self.about)
                 (child_mirrored.color, child_mirrored.label) = metadata
-                children.append(child_mirrored)
+                children.append(bd.Part(child_mirrored))
             return bd.Part(children=children)
         else:
             metadata = (part.color, part.label)
             part_mirrored = bd.mirror(part, about=self.about)
             (part_mirrored.color, part_mirrored.label) = metadata
-            return part_mirrored
+            return bd.Part(part_mirrored)
 
     def _joints(self):
         pass
@@ -303,20 +302,20 @@ class Tube(bd.BasePartObject):
         self.radius_inner = radius_inner
         self.height_ = height_
         self.align = align
-        with bd.BuildPart() as bp:
-            outer = bd.Cylinder(radius_outer, height_, align=align)
-            with bd.Locations(bp.part.center()):
-                bd.Cylinder(
-                    radius_inner,
-                    height_,
-                    align=Align.Center,
-                    mode=bd.Mode.SUBTRACT,
-                )
-        super().__init__(bp.part, align=align, **kwargs)
+        part = bd.Part(
+            bd.Cylinder(radius_outer, height_, align=align)  # ty: ignore[invalid-argument-type]
+            - bd.Cylinder(
+                radius_inner,
+                height_,
+                align=Align.Center,
+                mode=bd.Mode.SUBTRACT,
+            )
+        )
+        super().__init__(part, align=align, **kwargs)  # ty: ignore[invalid-argument-type]
 
 
 class CenterPie(bd.BaseSketchObject):
-    _applies_to = [bd.BuildSketch._tag]
+    _applies_to = [bd.BuildSketch._tag]  # noqa: RUF012
 
     def __init__(
         self,
@@ -330,7 +329,7 @@ class CenterPie(bd.BaseSketchObject):
         context: bd.BuildSketch | None = bd.BuildSketch._get_context(self)
         bd.validate_inputs(context, self)
 
-        self.center = center
+        self.center_ = center
         self.radius = radius
         self.start_angle = start_angle
         self.arc_size = arc_size
@@ -365,7 +364,7 @@ class Circle(bd.BaseSketchObject):
         mode (Mode, optional): combination mode. Defaults to Mode.ADD
     """
 
-    _applies_to = [bd.BuildSketch._tag]
+    _applies_to = [bd.BuildSketch._tag]  # noqa: RUF012
 
     def __init__(
         self,

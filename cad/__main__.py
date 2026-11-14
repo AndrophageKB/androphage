@@ -1,7 +1,7 @@
 from argparse import ArgumentParser
 
 import build123d as bd
-from androphage.androphage import Androphage
+from androphage import Androphage
 from ocp_vscode import show
 
 parser = ArgumentParser()
