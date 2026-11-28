@@ -1,10 +1,11 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
 from os import PathLike
 
 from common import Half, MagnetShape, vector2, vector3
 from dataclass_wizard.mixins.yaml import YAMLWizard
 
-Color = int | str | tuple[str, float] | tuple[int, float] | None
+Color = str | Sequence[float | str] | int
 
 
 @dataclass
@@ -55,6 +56,9 @@ class Base(Component):
     trackball_case_round: bool
     waist_point: vector3
     wall_thickness: float
+    depth: float = 0
+    height: float = 0
+    width: float = 0
 
 
 @dataclass
@@ -126,6 +130,8 @@ class Hinge(Component):
     taper_pin_diameter: float
     taper_pin_position: float
     thickness: float
+    height: float = 0
+    width: float = 0
 
 
 @dataclass
@@ -155,7 +161,7 @@ class Magnet(Component):
     fillet_radius: float
     positions: list[vector3]
     shape: MagnetShape
-    size: vector2
+    size: vector2 | vector3
 
 
 @dataclass
@@ -179,11 +185,13 @@ class Plate(Component):
 @dataclass
 class PCB(Plate):
     clearance: float
+    position_z: float = 0
 
 
 @dataclass
 class BottomPlate(Plate):
     clearance: float
+    position_z: float = 0
 
 
 @dataclass
@@ -196,6 +204,7 @@ class SwitchPlate(Plate):
     clearance: float
     edge: float
     skirt_thickness: float
+    position_z: float = 0
 
 
 @dataclass
@@ -206,6 +215,7 @@ class TopPlate(Plate):
     skirt_height: float
     skirt_thickness: float
     thumb_cutout_fillet: bool
+    position_z: float = 0
 
 
 @dataclass
@@ -214,6 +224,7 @@ class Plates:
     PCB: PCB
     Switch: SwitchPlate
     Top: TopPlate
+    depth: float = 0
 
 
 @dataclass
@@ -241,7 +252,7 @@ class Screen(Component):
 
 
 @dataclass
-class SwitchColor:
+class SwitchColors:
     bottom: Color
     stem: Color
     top: Color
@@ -267,8 +278,9 @@ class SwitchModel:
 
 @dataclass
 class Switch(Component):
-    color: SwitchColor
+    colors: SwitchColors
     model: SwitchModel
+    color = 0
 
 
 @dataclass
@@ -337,6 +349,7 @@ class Parameters(YAMLWizard):
     Trackball: Trackball
     TrackballSensor: TrackballSensor
     USBPort: USBPort
+    height: float = 0
 
 
 def load_parameters(parameter_path: PathLike | str) -> Parameters:
@@ -345,4 +358,12 @@ def load_parameters(parameter_path: PathLike | str) -> Parameters:
 
 
 if __name__ == "__main__":
-    print(load_parameters("cad/androphage.yaml"))
+    from importlib import resources
+
+    import androphage
+
+    print(
+        load_parameters(
+            str(resources.files(androphage).joinpath("assets/androphage.yaml"))
+        )
+    )

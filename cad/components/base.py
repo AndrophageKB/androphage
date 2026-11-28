@@ -10,7 +10,7 @@ class Base(Component):
     def __init__(self, parameters: Parameters, label: str = "Base", **kwargs):
         self.parameters = parameters
         try:
-            self.color = color
+            self.color = color  # ty: ignore[unresolved-reference]
         except NameError:
             self.color = seq_to_color(self.parameters.Base.color)
         super().__init__(label=label, color=None, **kwargs)
@@ -94,12 +94,15 @@ class Base(Component):
         if p.Base.trackball_case_round:
             base -= trackball_location * bd.Sphere(inner_radius)
         else:
-            profile = trackball_location * bd.Trapezoid(
-                width=2 * inner_radius,
-                height=inner_radius,
-                left_side_angle=90 - p.tent_angle,
-                rotation=(90, 0, 90),
-                align=Align.Front,
+            profile = (
+                trackball_location
+                * bd.Rot(90, 0, 90)
+                * bd.Trapezoid(
+                    width=2 * inner_radius,
+                    height=inner_radius,
+                    left_side_angle=90 - p.tent_angle,
+                    align=Align.Front[0:2],
+                )
             )
             base -= bd.extrude(profile, amount=inner_radius, both=True)
         # Trim off everything extending outside the proper bounding volume.
@@ -146,7 +149,6 @@ class Base(Component):
         return bd.Part(children=[base, iris, pupil])
 
     def _joints(self):
-        p = self.parameters
         for i, location in enumerate(self.hinge_screw_locations):
             bd.RigidJoint(
                 label=f"insert_{i}",
@@ -156,7 +158,7 @@ class Base(Component):
                 ),
             )
 
-    def _eye(self) -> tuple[bd.Part]:
+    def _eye(self) -> tuple[bd.Compound, bd.Compound]:
         p = self.parameters
         iris_size = bd.Vector(p.Eye.size)
         iris_arc = bd.Plane.YZ * bd.SagittaArc(
@@ -166,7 +168,9 @@ class Base(Component):
         )
         iris_sketch = bd.make_face(bd.Wire(iris_arc).close())
         iris_sketch = bd.split(
-            objects=iris_sketch, bisect_by=bd.Plane.XZ, keep=bd.Keep.TOP
+            objects=iris_sketch,  # ty: ignore[invalid-argument-type]
+            bisect_by=bd.Plane.XZ,
+            keep=bd.Keep.TOP,
         )
         iris = bd.revolve(
             profiles=iris_sketch, axis=bd.Axis.Z, revolution_arc=180
@@ -197,10 +201,6 @@ class Base(Component):
         iris -= draft_cutter
         pupil -= draft_cutter
         return (iris, pupil)
-
-    def _pupil(self) -> bd.Part:
-        p = self.parameters
-        return pupil
 
     def _sweep_paths(self) -> bd.Wire:
         p = self.parameters
@@ -241,6 +241,6 @@ if __name__ == "__main__":
     from ocp_vscode import show
 
     p = layout.set_derived_parameters(
-        parameters.load_parameters("cad/androphage.yaml")
+        parameters.load_parameters("cad/assets/androphage.yaml")
     )
     show(Base(p, mirror=False), render_joints=True)

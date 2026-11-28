@@ -1,4 +1,4 @@
-from collections.abc import Iterable, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import Enum, IntFlag, StrEnum, auto
 from math import acos, asin, atan, cos, degrees, radians, sin, tan
@@ -47,45 +47,52 @@ def approx_equal(value1: float, value2: float, tolerance: float = EPS) -> bool:
 
 
 # Utility Functions
-def seq_to_color(color_seq: Sequence = []) -> bd.Color:
-    if color_seq is None:
-        return bd.Color()
-    if isinstance(color_seq, str):
+def seq_to_color(color_seq: Sequence[float | str] | float | str = ()) -> bd.Color:
+    if isinstance(color_seq, (float, int, str)):
         return bd.Color(color_seq)
-    match len(color_seq):
-        case 0:
-            return bd.Color()  # ty: ignore[no-matching-overload]
-        case 1:
-            return bd.Color(color_seq[0])
-        case 2:
-            if isinstance(color_seq[0], str) and not color_seq[0].isnumeric():
-                return bd.Color(name=color_seq[0], alpha=float(color_seq[1]))
-            else:
+    else:
+        match len(color_seq):
+            case 0:
+                return bd.Color()  # ty: ignore[no-matching-overload]
+            case 1:
+                return bd.Color(color_seq[0])
+            case 2:
+                if (
+                    isinstance(color_seq[0], str)
+                    and not color_seq[0].isnumeric()
+                ):
+                    return bd.Color(
+                        name=color_seq[0], alpha=float(color_seq[1])
+                    )
+                else:
+                    return bd.Color(
+                        color_code=int(color_seq[0]), alpha=int(color_seq[1])
+                    )
+            case 3:
                 return bd.Color(
-                    color_code=int(color_seq[0]), alpha=color_seq[1]
+                    red=int(color_seq[0]),
+                    green=int(color_seq[1]),
+                    blue=int(color_seq[2]),
                 )
-        case 3:
-            return bd.Color(
-                red=color_seq[0], green=color_seq[1], blue=color_seq[2]
-            )
-        case _:  # n if n >= 4
-            return bd.Color(
-                red=color_seq[0],
-                green=color_seq[1],
-                blue=color_seq[2],
-                alpha=color_seq[3],
-            )
+            case _:  # n if n >= 4
+                return bd.Color(
+                    red=int(color_seq[0]),
+                    green=int(color_seq[1]),
+                    blue=int(color_seq[2]),
+                    alpha=int(color_seq[3]),
+                )
+    # ty: unignore[not-subscriptable]
 
 
 def mirror_preserve(
-    objects: bd.MirrorType | Iterable[bd.MirrorType],
+    objects: bd.MirrorType | Sequence[bd.MirrorType],
     about: bd.Plane = bd.Plane.XZ,
     mode: bd.Mode = bd.Mode.ADD,
 ) -> list[bd.MirrorType]:
     """Wrapper for build123d.mirror that preserves object metadata."""
     object_list: list[bd.MirrorType] = (
-        list(objects) if isinstance(objects, Iterable) else [objects]
-    )  # ty: ignore[invalid-assignment]
+        list(objects) if isinstance(objects, Sequence) else [objects]
+    )
     obj: bd.MirrorType
     mirrored_objects: list[bd.MirrorType] = []
     for obj in object_list:

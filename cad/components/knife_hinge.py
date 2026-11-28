@@ -11,25 +11,23 @@ class KnifeHinge(Component):
     def __init__(
         self,
         parameters: Parameters,
-        laminated: boolean = True,
-        knuckle_orientations: tuple[int] = (1, 0, -1, 0),
+        laminated: bool = True,
+        knuckle_orientations: tuple[int, ...] = (1, 0, -1, 0),
         label: str = "Knife Hinge",
         mode: bd.Mode = bd.Mode.ADD,
+        color: bd.Color | None = None,
         **kwargs,
     ):
         self.parameters = parameters
         self.laminated = laminated
         self.knuckle_orientations = knuckle_orientations
         self.mode = mode
-        try:
-            color
-        except NameError:
+        if color is None:
             color = seq_to_color(self.parameters.Hinge.color)
         super().__init__(label=label, color=color, mode=mode, **kwargs)
 
     def _build(self) -> bd.Part:
         p = self.parameters
-        component_list: list[bd.Part] = []
         hinge = bd.Part()
         for i in range(len(self.knuckle_orientations)):
             if self.knuckle_orientations[i] == 0:
@@ -58,7 +56,7 @@ class KnifeHinge(Component):
             counter_sink_angle=p.Hinge.screw.head_angle,
         )
         hinge.position -= (0, self.parameters.Hinge.height / 2, 0)
-        return hinge
+        return bd.Part(hinge)
 
     def _joints(self):
         for i, location in enumerate(self.screw_locations):
@@ -97,7 +95,7 @@ class KnifeHinge(Component):
                 radius=p.Hinge.screw.diameter / 2,
                 height=p.Hinge.plate_thickness,
             )
-        return plate
+        return bd.Part(plate)
 
     def knuckle_plate(self) -> bd.Part:
         p = self.parameters
@@ -128,16 +126,25 @@ class KnifeHinge(Component):
         plate -= knuckle_loc * bd.Cylinder(
             radius=p.Hinge.pin_diameter / 2, height=p.Hinge.plate_thickness
         )
-        return plate
+        return bd.Part(plate)
 
 
 if __name__ == "__main__":
+    from importlib import resources
+
+    import androphage
     import layout
     import parameters
     from ocp_vscode import show
 
     p = layout.set_derived_parameters(
-        parameters.load_parameters("cad/androphage.yaml")
+        parameters.load_parameters(
+            str(
+                resources.files(androphage).joinpath(
+                    "assets/androphage.yaml"
+                )
+            )
+        )
     )
     knife_hinge = KnifeHinge(p, laminated=False)
     count = 4
@@ -156,9 +163,10 @@ if __name__ == "__main__":
         align=Align.Bottom,
     )
     hinge_multi = bd.fillet(
-        objects=hinge_multi.edges()
-        .filter_by(bd.Axis.X)
-        .group_by(bd.Axis.Y)[2:4],
+        objects=(
+            hinge_multi.edges().filter_by(bd.Axis.X).group_by(bd.Axis.Y)[i]
+            for i in range(2, 4)
+        ),
         radius=0.5 - EPS,
     )
     show(knife_hinge, hinge_multi, render_joints=True)

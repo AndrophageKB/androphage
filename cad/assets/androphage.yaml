@@ -79,6 +79,7 @@ colors:
 
 # ---- BTU Options ----
 BTU_Options:
+  # yaml-language-server-disable Unused anchor
   Rexroth: &Rexroth
     visible: true
     adjust_screw: false
@@ -92,6 +93,7 @@ BTU_Options:
     housing_diameter: 12.6
     housing_height: 6.4
     model: Rexroth
+  # yaml-language-server-disable Unused anchor
   VCN310: &VCN310
     visible: true
     adjust_screw: false
@@ -104,6 +106,7 @@ BTU_Options:
     housing_diameter: 7.5
     housing_height: 4
     model: VCN310
+  # yaml-language-server-disable Unused anchor
   VCN319: &VCN319
     visible: true
     adjust_screw: false
@@ -122,38 +125,54 @@ BTU_Options:
 # ---- Keycap Options ----
 Keycap_Profile_Options:
   # Options and heights are from 3dKeycap.com's keycap models.
+  # yaml-language-server-disable Unused anchor
   Cherry: &Cherry
     height: 10
+  # yaml-language-server-disable Unused anchor
   Chicago_Steno: &Chicago_Steno # Recommended
     height: 8.5
+  # yaml-language-server-disable Unused anchor
   DES: &DES # Not recommended
     height: 17
+  # yaml-language-server-disable Unused anchor
   DSA: &DSA
     height: 8
+  # yaml-language-server-disable Unused anchor
   FMX: &FMX
     height: 6.3
+  # yaml-language-server-disable Unused anchor
   funkmonk: &funkmonk
     height: 6
+  # yaml-language-server-disable Unused anchor
   JWA: &JWA
     height: 6.7
+  # yaml-language-server-disable Unused anchor
   KEA: &KEA
     height: 5.7
+  # yaml-language-server-disable Unused anchor
   Lame: &Lame
     height: 10
+  # yaml-language-server-disable Unused anchor
   SCS: &SCS
     height: 5.5
+  # yaml-language-server-disable Unused anchor
   sqdg: &sqdg
     height: 7
+  # yaml-language-server-disable Unused anchor
   XDA: &XDA
     height: 9.5
 
 Keycap_Spacing_Options:
+  # yaml-language-server-disable Unused anchor
   Choc: &Choc [18, 17]
+  # yaml-language-server-disable Unused anchor
   MX: &MX_Metric [19, 19]
+  # yaml-language-server-disable Unused anchor
   MX_Inch: &MX_Inch [19.05, 19.05]
 
 # ---- Screw Options ----
 Screws:
+  # yaml-language-server-disable Unused anchor
   M2: &M2
     visible: true
     color: *steel
@@ -165,6 +184,7 @@ Screws:
     head_angle: 90
     hole_diameter: 2.4
     minor_diameter: 1.6
+  # yaml-language-server-disable Unused anchor
   M3: &M3
     visible: true
     color: *steel
@@ -176,6 +196,7 @@ Screws:
     head_angle: 90
     hole_diameter: 3.6
     minor_diameter: 2.5
+  # yaml-language-server-disable Unused anchor
   M4: &M4
     visible: true
     color: *steel
@@ -190,6 +211,7 @@ Screws:
 
 # ---- Switch Options ----
 Switch_Options:
+  # yaml-language-server-disable Unused anchor
   ChocV1: &ChocV1
     cutout: [14, 14]
     height: # overall: 11.0
@@ -202,6 +224,7 @@ Switch_Options:
     plate_thickness: 1.2
     radius: 0.5
     spacing: [18, 17]
+  # yaml-language-server-disable Unused anchor
   ChocV2: &ChocV2
     cutout: [14, 14]
     height: # overall: 11.9
@@ -214,6 +237,7 @@ Switch_Options:
     plate_thickness: 1.6
     radius: 0.5
     spacing: [18, 17]
+  # yaml-language-server-disable Unused anchor
   GLP: &GLP
     cutout: [14, 14]
     height: # overall: 12.1
@@ -226,6 +250,7 @@ Switch_Options:
     plate_thickness: 1.2
     radius: 0.5
     spacing: [18, 17]
+  # yaml-language-server-disable Unused anchor
   MX: &MX
     cutout: [14, 14]
     height: # overall: 18.5
@@ -240,126 +265,157 @@ Switch_Options:
     spacing: [19, 19]
 
 Switch_Color_Options:
+  # yaml-language-server-disable Unused anchor
   Aloe: &Aloe
     bottom: GreenYellow
     stem: GreenYellow
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Banana: &Banana
     bottom: *black
     stem: Yellow
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Black: &Black
     bottom: *black
     stem: *black
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Blue: &Blue
     bottom: *black
     stem: Blue
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Bokeh: &Bokeh
     bottom: Indigo
     stem: Red
     top: [DodgerBlue, 0.3]
+  # yaml-language-server-disable Unused anchor
   Brown: &Brown
     bottom: *black
     stem: SaddleBrown
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Burnt_Orange: &Burnt_Orange
     bottom: *black
     stem: DarkOrange
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Cherry_Blossom: &Cherry_Blossom
     bottom: *clear
     stem: PaleVioletRed
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Chocolate: &Chocolate
     bottom: SaddleBrown
     stem: Sienna
     top: White
+  # yaml-language-server-disable Unused anchor
   Cowberry: &Cowberry
     bottom: Crimson
     stem: Crimson
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Daisy: &Daisy
     bottom: Salmon
     stem: Salmon
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Islet: &Islet
     bottom: Blue
     stem: White
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Jade: &Jade
     bottom: *black
     stem: DarkSeaGreen
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Moss: &Moss
     bottom: DarkOliveGreen
     stem: DarkOliveGreen
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Navy: &Navy
     bottom: *black
     stem: MidnightBlue
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Nocturnal: &Nocturnal
     bottom: *black
     stem: *black
     top: *smoke
+  # yaml-language-server-disable Unused anchor
   Pale_Blue: &Pale_Blue
     bottom: *black
     stem: SteelBlue
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Pink: &Pink
     bottom: DarkGray
     stem: LightCoral
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Plum_Blossom: &Plum_Blossom
     bottom: *clear
     stem: Orchid
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Pro_Red: &Pro_Red
     bottom: Red
     stem: White
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Purple: &Purple
     bottom: *smoke
     stem: Purple
     top: *smoke
+  # yaml-language-server-disable Unused anchor
   Red: &Red
     bottom: *black
     stem: Red
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Robin: &Robin
     bottom: Turquoise
     stem: Turquoise
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Silver: &Silver
     bottom: *clear
     stem: Silver
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Sunrise: &Sunrise
     bottom: *black
     stem: LightSalmon
     top: *smoke
+  # yaml-language-server-disable Unused anchor
   Sunset: &Sunset
     bottom: *black
     stem: OrangeRed
     top: *smoke
+  # yaml-language-server-disable Unused anchor
   Twilight: &Twilight
     bottom: *black
     stem: LightGreen
     top: *smoke
+  # yaml-language-server-disable Unused anchor
   Whale: &Whale
     bottom: Blue
     stem: SaddleBrown
     top: *clear
+  # yaml-language-server-disable Unused anchor
   White: &White
     bottom: *black
     stem: White
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Wisteria: &Wisteria
     bottom: MediumSlateBlue
     stem: MediumSlateBlue
     top: *clear
+  # yaml-language-server-disable Unused anchor
   Yellow: &Yellow
     bottom: *black
     stem: Yellow
@@ -567,7 +623,8 @@ Screen:
   size: [13.8, 29.35, 0.9]
 Switch:
   visible: true
-  color: *Banana
+  color: 0 # Not used
+  colors: *Banana
   model: *ChocV2
 Trackball:
   visible: true

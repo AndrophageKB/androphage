@@ -1,4 +1,3 @@
-import os.path
 from copy import copy
 from importlib import resources
 from os import PathLike
@@ -7,7 +6,6 @@ import build123d as bd
 import layout
 from bd_warehouse.fastener import CounterSunkScrew, HeatSetNut, PanHeadScrew
 from common import *
-from components.frame import Frame
 from parameters import *
 
 import assets
@@ -29,7 +27,9 @@ class Androphage(bd.BasePartObject):
     ):
         self.main_half = main_half
         self.parameters = layout.set_derived_parameters(
-            load_parameters(str(resources.files(assets).joinpath(parameter_path)))
+            load_parameters(
+                str(resources.files(assets).joinpath(parameter_path))
+            )
         )
         self.render_keys = render_keys
         self.angle = max(0, min(angle, 90 + self.parameters.tent_angle))
@@ -257,17 +257,17 @@ class Androphage(bd.BasePartObject):
         from bd_keyboard.key_switch.choc_v2 import ChocV2
 
         switch = ChocV2(
-            upper_color=seq_to_color(p.Switch.color.top),
-            lower_color=seq_to_color(p.Switch.color.bottom),
-            stem_color=seq_to_color(p.Switch.color.stem),
+            upper_color=seq_to_color(p.Switch.colors.top),
+            lower_color=seq_to_color(p.Switch.colors.bottom),
+            stem_color=seq_to_color(p.Switch.colors.stem),
         )
         from components.keycap import KeycapRow, KeycapSTL
 
-        keycap_path = os.path.join(
-            os.path.dirname(__file__), "components", "keycaps"
-        )
+        # keycap_path = os.path.join(
+        #     os.path.dirname(__file__), "components", "keycaps"
+        # )
         keycap_rows = {
-            row: KeycapSTL(row=row, parameters=p) for row in KeycapRow
+            int(row): KeycapSTL(row=row, parameters=p) for row in KeycapRow
         }
         switches_list: list[bd.Part] = []
         keycaps_list: list[bd.Part] = []
@@ -298,11 +298,13 @@ class Androphage(bd.BasePartObject):
         # Magnets
         print("    Building Magnets.")
         if p.Magnet.shape == MagnetShape.BAR:
+            if len(p.Magnet.size) == 2:
+                p.Magnet.size += (1,)
             magnet = bd.Box(*p.Magnet.size)
         else:
             magnet = bd.Cylinder(*p.Magnet.size)
-        magnet = bd.fillet(
-            objects=magnet.edges(), radius=p.Magnet.fillet_radius
+        magnet = bd.Part(
+            bd.fillet(objects=magnet.edges(), radius=p.Magnet.fillet_radius)
         )
         magnet.color = seq_to_color(p.Magnet.color)
         bd.RigidJoint(
@@ -372,9 +374,9 @@ class Androphage(bd.BasePartObject):
         )
         insert = HeatSetNut(size="M2-0.4-Standard")
         insert.color = seq_to_color(self.parameters.Insert.color)
-        insert_joints: list[bd.Joint] = []
-        panhead_joints: list[bd.Joint] = []
-        countersunk_joints: list[bd.Joint] = []
+        # insert_joints: list[bd.Joint] = []
+        # panhead_joints: list[bd.Joint] = []
+        # countersunk_joints: list[bd.Joint] = []
         fasteners: list[bd.Part] = []
         for i, component in enumerate(component_list):
             for j, joint in enumerate(component.joints.values()):
