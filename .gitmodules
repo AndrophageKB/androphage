@@ -1,0 +1,3 @@
+[submodule "bd_keyboard"]
+	path = bd_keyboard
+	url = https://github.com/Silcantar/bd_keyboard
