@@ -18,22 +18,26 @@ class KeycapRow(IntEnum):
 class KeycapSTL(Component):
     """Wrapper for Chicago Steno keycap STL files."""
 
-    def __init__(self, row: KeycapRow, parameters: Parameters, **kwargs):
+    def __init__(
+        self,
+        row: KeycapRow,
+        parameters: Parameters,
+        color: bd.Color | None = None,
+        **kwargs,
+    ):
         self.row = row
         self.parameters = parameters
-        try:
-            color
-        except NameError:
+        if color is None:
             color = seq_to_color(self.parameters.CenterBlock.color)
         super().__init__(color=color, **kwargs)
 
-    def _build(self) -> bd.Compound:
+    def _build(self) -> bd.Part:
         path = os.path.join(os.path.dirname(__file__), "keycaps")
         model_row = min(self.row, 6 - self.row)
         mesh = bd.import_stl(
             os.path.join(path, f"Choc_Chicago_Steno_r{model_row}.stl")
         )
-        return bd.Compound([mesh])
+        return bd.Part(children=[mesh])
 
     def _joints(self):
         p = self.parameters
@@ -41,7 +45,7 @@ class KeycapSTL(Component):
             label="stem",
             to_part=self,
             joint_location=bd.Location(
-                position=(-comp for comp in p.Keycap.offset),
+                position=[-comp for comp in p.Keycap.offset],
                 orientation=(0, 0, 0 if self.row > 3 else 180),
             ),
         )

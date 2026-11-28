@@ -36,7 +36,7 @@ class TrackballSensor(Component):
         )
         pcb.color = seq_to_color(p.Plates.PCB.color)
         pcb.label = "PCB"
-        components.append(pcb)
+        components.append(bd.Part(pcb))
         chip = bd.Pos(
             lens.faces().sort_by(bd.Axis.Z)[-1].center()
             + (0, 0, ps.pcb_size[2])

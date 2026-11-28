@@ -25,7 +25,8 @@ class Plate(Component):
         plate_type: PlateType = PlateType.SWITCH,
         draft_center: bool = False,
         half: Half = Half.LEFT,
-        label: str = None,
+        label: str | None = None,
+        color: bd.Color | None = None,
         **kwargs,
     ):
         self.parameters = parameters
@@ -72,9 +73,7 @@ class Plate(Component):
             self.label = f"{plate_type.title()} Plate"
         else:
             self.label = label
-        try:
-            color
-        except NameError:
+        if color is None:
             color = seq_to_color(self.plate_params.color)
         super().__init__(label=self.label, color=color, **kwargs)
 
@@ -92,7 +91,7 @@ class Plate(Component):
         match self.plate_type:
             case PlateType.BOTTOM:
                 plate -= self._hinge_cutouts(plate)
-                plate -= self._screw_holes(plate)
+                plate -= self._screw_holes()
             case PlateType.PCB:
                 plate -= self._screw_boss_cutouts()
             case PlateType.SWITCH:
@@ -100,14 +99,14 @@ class Plate(Component):
                 plate -= self._switch_plate_cutout()
                 top_face = plate.faces().sort_by(bd.Axis.Z)[-1]
                 skirt_outline = bd.Wire.combine(top_face.edges()).sort_by(
-                    bd.SortBy.LENGTH, reverse=True
+                    bd.Edge.length, reverse=True
                 )
                 skirt_sketch = bd.Sketch()
                 for i, wire in enumerate(skirt_outline):
                     if i == 0:
                         wire_offset = bd.Wire(
                             bd.offset(
-                                objects=wire,
+                                objects=wire.edges(),
                                 amount=-p.Plates.Switch.skirt_thickness,
                             )
                         )
@@ -117,7 +116,7 @@ class Plate(Component):
                     else:
                         wire_offset = bd.Wire(
                             bd.offset(
-                                objects=wire,
+                                objects=wire.edges(),
                                 amount=p.Plates.Switch.skirt_thickness,
                             )
                         )
@@ -173,9 +172,11 @@ class Plate(Component):
                     )
                     skirt_wires = bd.Wire.combine(skirt_edges)
                     skirt_wires_offset = [
-                        bd.offset(
-                            objects=wire.close(),
-                            amount=p.Plates.Top.skirt_thickness / 2,
+                        bd.Wire(
+                            bd.offset(
+                                objects=wire.close().edges(),
+                                amount=p.Plates.Top.skirt_thickness / 2,
+                            )
                         )
                         for wire in skirt_wires
                     ]
@@ -183,11 +184,11 @@ class Plate(Component):
                         bd.trace(
                             lines=skirt_wires_offset,
                             line_width=p.Plates.Top.skirt_thickness,
-                        )
+                        ).edges()
                     )
                     skirt_sketch &= plate.faces().sort_by(bd.Axis.Z)[0]
                     skirt = bd.extrude(
-                        to_extrude=skirt_sketch,
+                        to_extrude=skirt_sketch.face(),
                         amount=-p.Plates.Top.skirt_height,
                     )
                     plate += skirt
@@ -200,7 +201,7 @@ class Plate(Component):
             .sort_by(bd.Axis.Y)[0]
             .center()
         )
-        return self.front_center_location * plate
+        return bd.Part(self.front_center_location * plate)
 
     def _joints(self):
         p = self.parameters
@@ -304,12 +305,15 @@ class Plate(Component):
                 for i in [0, -1]
             ]
         )
-        return hinge_locations * bd.Box(
-            length=p.Hinge.thickness,
-            width=p.Hinge.width + (0 if is_top else 2 * p.Frame.lip_depth),
-            height=BIG,
-            rotation=(0, p.tent_angle if is_top else 0, 0),
-            align=Align.Right,
+        return bd.Part(
+            hinge_locations
+            * bd.Box(
+                length=p.Hinge.thickness,
+                width=p.Hinge.width + (0 if is_top else 2 * p.Frame.lip_depth),
+                height=BIG,
+                rotation=(0, p.tent_angle if is_top else 0, 0),
+                align=Align.Right,
+            )
         )
 
     def _screw_boss_cutouts(self) -> bd.Part:
@@ -328,9 +332,9 @@ class Plate(Component):
         cutout = bd.extrude(
             to_extrude=cutout_sketch, amount=self.plate_params.thickness
         )
-        return boss_locations * cutout
+        return bd.Part(boss_locations * cutout)
 
-    def _screw_holes(self, plate: bd.Part) -> bd.Part:
+    def _screw_holes(self) -> bd.Part:
         p = self.parameters
         screw_locations = layout.screw_locations(
             outline=self.generic_plate_outline,
@@ -343,7 +347,7 @@ class Plate(Component):
             counter_sink_radius=p.Screws.M2.counter_sink_diameter / 2,
             counter_sink_angle=p.Screws.M2.head_angle,
         )
-        return screw_locations * screw_hole
+        return bd.Part(screw_locations * screw_hole)
 
     def _switch_plate_cutout(self) -> bd.Part:
         """Create a sketch for the cutouts in the switch plate."""
@@ -357,14 +361,14 @@ class Plate(Component):
         switch_cutout = bd.extrude(
             to_extrude=switch_cutout_sketch, amount=self.plate_params.thickness
         )
-        return self.switch_locations * switch_cutout
+        return bd.Part(self.switch_locations * switch_cutout)
 
     def _top_plate_cutout(self) -> bd.Part:
         """Generate a sketch for the cutouts in the top plate."""
         p = self.parameters
-        spc = p.spacing
+        spc = bd.Vector(p.spacing)
         with bd.BuildPart() as part:
-            with bd.BuildSketch() as sketch:
+            with bd.BuildSketch():
                 for column_key in self.column_locations:
                     column = p.Columns[column_key]
                     column_location = self.column_locations[column_key]
@@ -399,6 +403,8 @@ class Plate(Component):
             magnet_origin * bd.Pos(pos) for pos in p.Magnet.positions
         ]
         if p.Magnet.shape == MagnetShape.BAR:
+            if len(p.Magnet.size) == 2:
+                p.Magnet.size += (1,)
             magnet = bd.Box(*p.Magnet.size)
         else:
             magnet = bd.Cylinder(*p.Magnet.size)
@@ -406,7 +412,7 @@ class Plate(Component):
         objs.extend(magnets)
         if self.half in p.Screen.half:
             display_location = self.column_locations["inner"] * bd.Pos(
-                2 * p.spacing.X, 3.5 * p.spacing.Y
+                2 * p.spacing[X], 3.5 * p.spacing[Y]
             )
             display_cutout = display_location * bd.Box(
                 *p.Screen.display_area,
@@ -431,7 +437,7 @@ class Plate(Component):
             objs.append(screen_cutout)
         return bd.Part(objs)
 
-    def _trackball_cutout(self, plate: bd.Part) -> bd.Part:
+    def _trackball_cutout(self, plate: bd.Compound) -> bd.Part:
         """Generate and position a 3d cutout for the trackball."""
         p = self.parameters
         origin = bd.Pos(
@@ -472,7 +478,7 @@ if __name__ == "__main__":
     from ocp_vscode import show
 
     p = layout.set_derived_parameters(
-        parameters.load_parameters("cad/androphage.yaml")
+        parameters.load_parameters("cad/assets/androphage.yaml")
     )
     zpos = {
         PlateType.BOTTOM: 0,

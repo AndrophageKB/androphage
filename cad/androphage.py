@@ -244,7 +244,7 @@ class Androphage(bd.BasePartObject):
                     outline=(
                         # Select the top face of the PCB.
                         pcb.faces()
-                        .group_by(bd.SortBy.AREA)[-1]
+                        .group_by(bd.Face.area)[-1]
                         .sort_by(bd.Axis.Z)[-1]
                     ),
                     mirror=p.USBPort.half == Half.RIGHT,
@@ -280,11 +280,11 @@ class Androphage(bd.BasePartObject):
         for i, joint in enumerate(switch_joints):
             switches_list.append(copy(switch))
             switches_list[-1].label = f"Switch {i + 1}"
-            joint.connect_to(switches_list[-1].joints["plate"])
+            joint.attach(switches_list[-1].joints["plate"])
             row = p.Keycap.rows[i]
             keycaps_list.append(copy(keycap_rows[row]))
             keycaps_list[-1].label = f"Keycap {i + 1}"
-            switches_list[-1].joints["keycap"].connect_to(
+            switches_list[-1].joints["keycap"].attach(
                 keycaps_list[-1].joints["stem"]
             )
         switches = bd.Part(label="Switches", children=switches_list)
@@ -319,7 +319,7 @@ class Androphage(bd.BasePartObject):
         for i, joint in enumerate(magnet_joints):
             magnets.append(copy(magnet))
             magnets[-1].label = f"Magnet {i}"
-            joint.connect_to(magnets[-1].joints["center"])
+            joint.attach(magnets[-1].joints["center"])
         component_list.extend(magnets)
         # Fasteners
         print("    Building Fasteners.")
@@ -383,13 +383,13 @@ class Androphage(bd.BasePartObject):
                 if "insert" in joint.label:
                     fasteners.append(copy(insert))
                     fasteners[-1].label = f"Heat Set Nut {i}-{j}"
-                    joint.connect_to(fasteners[-1].joints["b"])
+                    joint.attach(fasteners[-1].joints["b"])
                 if "panhead" in joint.label:
                     fasteners.append(copy(panhead_screw))
                     fasteners[-1].label = f"Pan Head Screw {i}-{j}"
-                    joint.connect_to(fasteners[-1].joints["a"])
+                    joint.attach(fasteners[-1].joints["a"])
                 if "countersunk" in joint.label:
                     fasteners.append(copy(countersunk_screw))
                     fasteners[-1].label = f"Countersunk Screw {i}-{j}"
-                    joint.connect_to(fasteners[-1].joints["a"])
+                    joint.attach(fasteners[-1].joints["a"])
         return fasteners

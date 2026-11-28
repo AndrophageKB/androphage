@@ -10,8 +10,8 @@ def screw_boss_vertical(
 ) -> bd.Part:
     width = hole_diameter + 2 * wall_thickness
     with bd.BuildPart() as boss:
-        with bd.BuildSketch() as sketch:
-            bd.Rectangle(width=width / 2, height=width, align=Align.Left)
+        with bd.BuildSketch():
+            bd.Rectangle(width=width / 2, height=width, align=Align.Left[:2])
             bd.Circle(radius=width / 2)
         bd.extrude(
             amount=(hole_depth + wall_thickness + width * tand(overhang_angle)),

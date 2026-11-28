@@ -14,13 +14,12 @@ class BTU(Component):
         parameters: Parameters,
         subtract: bool = False,
         label: str = "BTU",
+        color: bd.Color | None = None,
         **kwargs,
     ):
         self.parameters = parameters
         self.subtract = subtract
-        try:
-            color
-        except NameError:
+        if color is None:
             color = seq_to_color(self.parameters.BTU.color)
         super().__init__(label=label, color=color, **kwargs)
 

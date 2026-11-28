@@ -39,6 +39,7 @@ class Screw(Component):
     head_angle: float
     hole_diameter: float
     minor_diameter: float
+    offset: float = 0
 
 
 @dataclass
@@ -113,6 +114,7 @@ class Frame(Component):
     notch_depth: float
     screw_count: int
     thickness: float
+    width: float = 0
 
 
 @dataclass
@@ -185,13 +187,21 @@ class Plate(Component):
 @dataclass
 class PCB(Plate):
     clearance: float
+    center_width: float = 0
+    edge: float = 0
     position_z: float = 0
+    radius_inner: float = 0
+    screen_radius: float = 0
 
 
 @dataclass
 class BottomPlate(Plate):
     clearance: float
+    center_width: float = 0
+    edge: float = 0
     position_z: float = 0
+    radius_inner: float = 0
+    screen_radius: float = 0
 
 
 @dataclass
@@ -204,18 +214,24 @@ class SwitchPlate(Plate):
     clearance: float
     edge: float
     skirt_thickness: float
+    center_width: float = 0
     position_z: float = 0
+    radius_inner: float = 0
+    screen_radius: float = 0
+    skirt_height: float = 0
 
 
 @dataclass
 class TopPlate(Plate):
     center_radius: float
     radius_inner: float
-    screen_radius: float
     skirt_height: float
     skirt_thickness: float
     thumb_cutout_fillet: bool
+    center_width: float = 0
+    edge: float = 0
     position_z: float = 0
+    screen_radius: float = 0
 
 
 @dataclass
@@ -350,6 +366,8 @@ class Parameters(YAMLWizard):
     TrackballSensor: TrackballSensor
     USBPort: USBPort
     height: float = 0
+    spacing: vector2 = (0, 0)
+    key_height: float = 0
 
 
 def load_parameters(parameter_path: PathLike | str) -> Parameters:

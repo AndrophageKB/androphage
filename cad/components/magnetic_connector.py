@@ -11,13 +11,12 @@ class MagneticConnector(Component):
         parameters: Parameters,
         label: str = "Magnetic Connector",
         mode: bd.Mode = bd.Mode.ADD,
+        color: bd.Color | None = None,
         **kwargs,
     ):
         self.parameters = parameters
         self.mode = mode
-        try:
-            self.color = color
-        except NameError:
+        if color is None:
             self.color = seq_to_color(self.parameters.MagneticConnector.color)
         super().__init__(label=label, color=None, mode=mode, **kwargs)
 
@@ -64,7 +63,7 @@ class MagneticConnector(Component):
         pcb_sketch -= self.hole_locations * bd.Circle(
             radius=self.parameters.MagneticConnector.screw.hole_diameter / 2,
         )
-        pcb = bd.extrude(to_extrude=pcb_sketch, amount=pcb_size.X)
+        pcb = bd.extrude(to_extrude=bd.Sketch(pcb_sketch), amount=pcb_size.X)
         pcb.color = seq_to_color(self.parameters.Plates.PCB.color)
         pcb.label = "PCB"
         components.append(pcb)

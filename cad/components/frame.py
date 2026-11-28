@@ -6,13 +6,14 @@ from parameters import Parameters
 
 
 class Frame(Component):
-    """"""
+    """Build the outer frame of the keyboard."""
 
     def __init__(
         self,
         parameters: Parameters,
         usb_cutout: bool = False,
         label: str = "Frame",
+        color: bd.Color | None = None,
         **kwargs,
     ):
         self.parameters = parameters
@@ -33,9 +34,7 @@ class Frame(Component):
             .center()
         )
         self.outline = front_center_location * outline
-        try:
-            color
-        except NameError:
+        if color is None:
             color = seq_to_color(self.parameters.Frame.color)
         super().__init__(label=label, color=color, **kwargs)
 
@@ -56,9 +55,11 @@ class Frame(Component):
                 lambda f: approx_equal(f.center().Z, -p.Frame.notch_depth)
             )
             .edges()
-            .sort_by(bd.SortBy.LENGTH)[-2]
+            .sort_by(bd.Edge.length)[-2]
         )
-        frame = bd.fillet(objects=fillet_edge, radius=p.Frame.fillet_radius)
+        frame = bd.Part(
+            bd.fillet(objects=fillet_edge, radius=p.Frame.fillet_radius)
+        )
         self.screw_locations = bd.Pos(
             Z=-p.height + p.Plates.Bottom.thickness
         ) * layout.frame_screw_locations(
@@ -106,7 +107,7 @@ class Frame(Component):
             )
             frame -= bd.extrude(to_extrude=cutter, amount=BIG, both=True)
         if self.usb_cutout:
-            from bd_keyboard.connector.usb_c import USB_C_Port
+            # from bd_keyboard.connector.usb_c import USB_C_Port
 
             usb_face = bd.Face(
                 bd.Wire(self.outline.edges().sort_by(bd.Axis.X)[:-3]).close()
@@ -136,7 +137,7 @@ class Frame(Component):
                 * bd.Rot(X=90)
                 * usb_c_port
             )
-        return frame
+        return bd.Part(frame)
 
     def _joints(self):
         for i, location in enumerate(self.screw_locations):
@@ -152,19 +153,18 @@ class Frame(Component):
 
     def _notch_cutter(self) -> bd.Part:
         p = self.parameters
-        arc_radius = p.Frame.notch_depth - p.Plates.Top.thickness
-        straight_length = p.spacing.X / 2  # - arc_radius
-        wire = bd.Wire(
-            [
-                self.outline.edges()[6].trim_to_length(
-                    start=0, length=straight_length
-                ),
-                self.outline.edges()[7],
-                self.outline.edges()[8].trim_to_length(
-                    start=1, length=-straight_length
-                ),
-            ]
-        )
+        # arc_radius = p.Frame.notch_depth - p.Plates.Top.thickness
+        straight_length = p.spacing[X] / 2  # - arc_radius
+        edges = [
+            self.outline.edges()
+            .sort_by(bd.Axis.Y)[2]
+            .trim_to_length(start=0, length=straight_length),
+            self.outline.edges().sort_by(bd.Axis.Y)[5],
+            self.outline.edges()
+            .sort_by(bd.Axis.Y)[6]
+            .trim_to_length(start=1, length=-straight_length),
+        ]
+        wire = bd.Wire(edges)
         sketch = bd.trace(wire, line_width=4 * p.Frame.thickness)
         notch_cutter = bd.extrude(
             to_extrude=sketch, amount=-p.Frame.notch_depth
@@ -173,12 +173,12 @@ class Frame(Component):
             objects=(
                 notch_cutter.edges()
                 .filter_by(bd.GeomType.LINE)
-                .group_by(bd.SortBy.LENGTH)[-1]
+                .group_by(bd.Edge.length)[-1]
                 .group_by(bd.Axis.Z)[0]
             ),
             radius=p.Frame.notch_depth - p.Plates.Top.thickness,
         )
-        return notch_cutter
+        return bd.Part(notch_cutter)
 
     def _sweep_start_plane(self) -> bd.Location:
         return bd.Location(
@@ -195,7 +195,7 @@ if __name__ == "__main__":
     from ocp_vscode import show
 
     p = layout.set_derived_parameters(
-        parameters.load_parameters("cad/androphage.yaml")
+        parameters.load_parameters("cad/assets/androphage.yaml")
     )
     frame = Frame(p, usb_cutout=True)
     show(frame, render_joints=True)

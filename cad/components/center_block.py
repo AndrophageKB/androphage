@@ -16,6 +16,7 @@ class CenterBlock(Component):
         parameters: Parameters,
         label: str = "Center Block",
         half: Half = Half.LEFT,
+        color: bd.Color | None = None,
         **kwargs,
     ):
         self.parameters = parameters
@@ -24,9 +25,7 @@ class CenterBlock(Component):
             - self.parameters.Plates.Top.thickness
             - self.parameters.Plates.Bottom.thickness
         )
-        try:
-            color
-        except NameError:
+        if color is None:
             color = seq_to_color(self.parameters.CenterBlock.color)
         super().__init__(label=label, color=color, **kwargs)
 
@@ -61,7 +60,7 @@ class CenterBlock(Component):
             objects=(
                 sensor_hook.edges()
                 .group_by(bd.Axis.Y)[0]
-                .group_by(bd.SortBy.LENGTH)[-1]
+                .group_by(bd.Edge.length)[-1]
                 .sort_by(bd.Axis.X)[-1]
             ),
             length=p.TrackballSensor.hook_thickness,
@@ -102,7 +101,7 @@ class CenterBlock(Component):
         # ---- Subtractions ----
         center_block -= (
             bd.Rot(Y=-p.tent_angle)
-            * bd.Locations(self._end_locations(center_block))
+            * bd.Locations(self._end_locations(bd.Part(center_block)))
             * bd.Box(
                 length=BIG,
                 width=2 * p.Frame.lip_depth,
@@ -186,7 +185,7 @@ class CenterBlock(Component):
         center_block -= screen_location * bd.Box(
             length=BIG, width=BIG, height=BIG, align=Align.RightBottom
         )
-        return center_block
+        return bd.Part(center_block)
 
     def _joints(self):
         p = self.parameters
@@ -268,7 +267,6 @@ class CenterBlock(Component):
     def _center_wall(self) -> bd.Part:
         p = self.parameters
         width = 2 * p.CenterBlock.wall_thickness
-        height = self.height_
         sketch = bd.Plane.XZ * bd.make_face(
             bd.Polyline(
                 (-width, -width * tand(p.tent_angle)),
@@ -301,7 +299,7 @@ class CenterBlock(Component):
             neutral_plane=bd.Plane(center_wall.faces().sort_by(bd.Axis.X)[0]),
             angle=p.Print.overhang_angle + p.tent_angle,
         )
-        return center_wall
+        return bd.Part(center_wall)
 
     def _end_locations(self, center_block: bd.Part) -> list[bd.Location]:
         return [
@@ -344,7 +342,7 @@ class CenterBlock(Component):
             for i in range(len(p.Hinge.offsets))
         ]
 
-    def _magnetic_connector_screw_boss(self) -> bd.Part:
+    def _magnetic_connector_screw_boss(self) -> bd.Compound:
         p = self.parameters
         boss = bd.Cylinder(
             radius=(p.Insert.hole_diameter / 2 + p.Insert.wall_thickness),

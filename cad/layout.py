@@ -9,7 +9,7 @@ def set_derived_parameters(p: Parameters) -> Parameters:
     """Get the key spacing distance based on the spacing type specified in
     the parameters.
     """
-    p.spacing = bd.Vector(p.Keycap.spacing)
+    p.spacing = p.Keycap.spacing
     # Heights
     p.key_height = (
         p.Switch.model.height.lower
@@ -72,7 +72,9 @@ def set_derived_parameters(p: Parameters) -> Parameters:
     p.Frame.width = (
         frame_section(parameters=p).edges().sort_by(bd.Axis.Z)[0].length
     )
-    p.Base.height = sind(p.tent_angle) * (plate_outline.length + p.Frame.width)
+    p.Base.height = sind(p.tent_angle) * (
+        (plate_outline.length or 0) + p.Frame.width
+    )
     p.Base.depth = p.Plates.depth
     # Width of the base exclusive of the width of frame_section.
     p.Base.width = (p.Base.height - p.Hinge.height) / tand(
@@ -83,10 +85,11 @@ def set_derived_parameters(p: Parameters) -> Parameters:
 
 
 def build_column_locations(
-    p: Parameters, start_point: bd.Vector = bd.Vector(0, 0)
+    p: Parameters, start_point: bd.Vector | None = None
 ) -> KeyLocationDict:
     """Calculate the locations of the origin of each column."""
-    spc = p.spacing
+    start_point = bd.Vector(0, 0) if start_point is None else start_point
+    spc = bd.Vector(p.spacing)
     column_locations = KeyLocationDict()
     column_origin = bd.Location(start_point)
     for column_key in p.Columns:
@@ -99,9 +102,9 @@ def build_column_locations(
             )
             * bd.Location(position=(-0.5 * spc.X, 0.5 * spc.Y))
         )
-        column_origin.label = column_key
+        column_origin.label = column_key  # ty: ignore[missing-attribute]
         if not column.skip:
-            column_locations[column_key] = column_origin
+            column_locations[column_key] = KeyLocation(column_origin, 0)
     return column_locations
 
 
@@ -113,12 +116,13 @@ def build_key_locations(p: Parameters) -> KeyLocationDict:
         for i in range(column.keys):
             loc = column_locations[column_key] * bd.Location(
                 position=(
-                    p.spacing.X * column.shift[0],
-                    p.spacing.Y * (i + column.shift[1]),
+                    p.spacing[X] * column.shift[0],
+                    p.spacing[Y] * (i + column.shift[1]),
                 )
             )
-            loc.label = f"{column_key}_{i}"
+            loc.label = f"{column_key}_{i}"  # ty: ignore[missing-attribute]
             if not column.skip:
+                # ty: ignore[missing-attribute]
                 key_locations[loc.label] = KeyLocation(
                     loc, cutout=column.cutout, row=i
                 )
@@ -135,17 +139,17 @@ def build_plate_outline(
     chip_cutout: bool = False,
 ) -> bd.Face:
     """Define the geometry of the plate outline."""
-    spc = p.spacing
+    spc = bd.Vector(p.spacing)
     kl = build_key_locations(p)
     outside = spc.X / 2 * (-1 if p.main_half == Half.LEFT else 1)
     center = 0  # Horizontal center
     inside = spc.X / 2 * (1 if p.main_half == Half.LEFT else -1)
     front = -spc.Y / 2
-    middle = 0  # Vertical center
+    middle = 0  # Vertical center  # noqa: F841
     back = spc.Y / 2
     last_column = Finger.PINKY if p.Columns[Finger.OUTER].skip else Finger.OUTER
     last_key = p.Columns[last_column].keys - 1
-    total_splay = sum(
+    total_splay = sum(  # noqa: F841
         [
             p.Columns[column].splay
             for column in p.Columns
@@ -173,7 +177,7 @@ def build_plate_outline(
                 hinge_back_loc.position,
                 middle_back_loc.position,
                 tangent=(
-                    bd.Rot(hinge_back_loc.orientation) * bd.Pos(-1, 0)
+                    bd.Rot(*hinge_back_loc.orientation) * bd.Pos(-1, 0)
                 ).position,
             )
             back_outside_arc = bd.TangentArc(
@@ -181,7 +185,7 @@ def build_plate_outline(
                 pinky_back_loc.position,
                 tangent=back_center_arc.tangent_at(1),
             )
-            outside_line = bd.Line(
+            outside_line = bd.Line(  # noqa: F841
                 back_outside_arc.end_point(), pinky_front_loc.position
             )
             reach_line = bd.Line(
@@ -198,7 +202,7 @@ def build_plate_outline(
                 ring_front_loc.position,
                 tangent=front_arc.tangent_at(1),
             )
-            front_outer_arc = bd.TangentArc(
+            front_outer_arc = bd.TangentArc(  # noqa: F841
                 front_middle_arc.end_point(),
                 pinky_front_loc.position,
                 tangent=front_middle_arc.tangent_at(1),
@@ -214,10 +218,10 @@ def build_plate_outline(
                 length=100,
                 mode=bd.Mode.PRIVATE,
             )
-            const_reach_line = bd.IntersectingLine(
-                start=reach_line.start_point(),
+            const_reach_line = bd.PolarLine(
+                reach_line.start_point(),
+                const_center_line,
                 direction=-reach_line.tangent_at(),
-                other=const_center_line,
                 mode=bd.Mode.PRIVATE,
             )
             front_center_arc = bd.CenterArc(
@@ -226,13 +230,13 @@ def build_plate_outline(
                 start_angle=90,
                 arc_size=45 - EPS,
             )
-            front_corner_line = bd.Line(
+            front_corner_line = bd.Line(  # noqa: F841
                 front_center_arc.end_point(),
                 reach_line.start_point(),
             )
             bd.offset(
                 amount=edge,
-                side=bd.Side.LEFT,
+                side=bd.Side.RIGHT,
                 closed=False,
                 kind=bd.Kind.INTERSECTION,
             )
@@ -245,13 +249,13 @@ def build_plate_outline(
                     radius=fillet_radius,
                 )
             outline_wire = bd.Wire(outline.edges())
-            bd.add(outline_wire.close())
+            bd.insert(outline_wire.close())
         bd.make_face()
         full_center_width = center_width + p.center_width
         if add_center:
             center_edge = sketch.edges().sort_by(bd.Axis.X)[-1]
             center_edge.color = "cyan"
-            bd.add(
+            bd.insert(
                 bd.Face.extrude(center_edge, direction=(full_center_width, 0))
             )
         if sensor_cutout != CutoutType.NONE:
@@ -284,7 +288,7 @@ def build_plate_outline(
                 sensor_back_line = bd.PolarLine(
                     start=sensor_outside_line.end_point(), angle=0, length=BIG
                 )
-                sensor_center_line = bd.Line(
+                sensor_center_line = bd.Line(  # noqa: F841
                     sensor_back_line.end_point(), sensor_front_line.end_point()
                 )
             bd.make_face(mode=bd.Mode.SUBTRACT)
@@ -296,16 +300,16 @@ def build_plate_outline(
                     p.Plates.Switch.chip_position[Y],
                 )
             ):
-                mcp_cutout = bd.Rectangle(
+                mcp_cutout = bd.Rectangle(  # noqa: F841
                     width=BIG + p.Plates.Switch.chip_width,
                     height=BIG,
-                    align=Align.LeftFront,
+                    align=Align.LeftFront[:2],
                     mode=bd.Mode.SUBTRACT,
                 )
             with bd.Locations(
                 home_back_loc * bd.Pos(p.Plates.Switch.button_position)
             ):
-                reset_cutout = bd.Rectangle(
+                reset_cutout = bd.Rectangle(  # noqa: F841
                     *p.Plates.Switch.button_size,
                     rotation=p.Plates.Switch.button_rotation,
                     mode=bd.Mode.SUBTRACT,
@@ -321,14 +325,13 @@ def center_cutter(radius: float, angle: float) -> bd.Sketch:
         arc_size=angle,
     )
     pl = bd.Polyline(arc.start_point(), (0, 0), arc.end_point())
-    wire = bd.Wire()
     return bd.make_face([arc, *pl.edges()])
 
 
 def frame_section(
     parameters: Parameters,
     do_lips: bool = True,
-    height: float = None,
+    height: float | None = None,
     fillet: bool = True,
     shear_x: float = 0,
 ) -> bd.Sketch:
@@ -339,7 +342,7 @@ def frame_section(
     else:
         main_radius = p.height * p.Frame.main_radius / p.height
     with bd.BuildSketch() as sketch:
-        with bd.BuildLine() as line:
+        with bd.BuildLine():
             bottom_line = bd.Polyline(
                 (p.Frame.thickness - shear_x * height, -height - 3 * EPS),
                 (-shear_x * height, -height - 3 * EPS),
@@ -415,7 +418,7 @@ def frame_section(
 
 
 def frame_screw_locations(
-    outline: bd.Face, offset: vector[2] = (0, 0), min_length: float = 12
+    outline: bd.Face, offset: vector2 = (0, 0), min_length: float = 12
 ) -> list[bd.Location]:
     # Select all the edges that are longer than the cutoff except the rightmost.
     long_edges = (
@@ -438,7 +441,7 @@ def frame_screw_locations(
 
 
 def center_screw_locations(
-    edge: bd.Edge, default_offset: vector[2], offsets: Sequence[vector[2]]
+    edge: bd.Edge, default_offset: vector2, offsets: Sequence[vector2]
 ) -> list[bd.Location]:
     screw_count = len(offsets)
     parameters = (
@@ -458,7 +461,7 @@ def center_screw_locations(
 
 def screw_locations(
     outline: bd.Face,
-    default_offset: vector[2],
+    default_offset: vector2,
     center_offsets: Sequence[tuple[float, float]],
     min_length: float = 10,
 ) -> list[bd.Location]:
@@ -472,7 +475,7 @@ def screw_locations(
 
 
 def usb_c_port_location(
-    p: Parameters, outline: bd.Sketch, mirror: bool = False
+    p: Parameters, outline: bd.Face, mirror: bool = False
 ) -> bd.Location:
     return (
         bd.Location(
@@ -481,7 +484,7 @@ def usb_c_port_location(
             .sort_by(bd.Axis.Y)[-1]
             .center()
         )
-        * bd.Rot(outline.orientation)
+        * bd.Rot(*outline.orientation)
         * bd.Pos(
             [
                 component * direction
