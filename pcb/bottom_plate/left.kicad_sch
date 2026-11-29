@@ -523,14 +523,17 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Linear:XC6220B331MR"
+		(symbol "Regulator_Linear:XC6206PxxxMR"
+			(pin_names
+				(offset 0.254)
+			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 8.89 0)
+				(at -3.81 3.175 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -539,17 +542,30 @@
 					)
 				)
 			)
-			(property "Value" "XC6220B331MR"
-				(at 0 6.35 0)
+			(property "Value" "XC6206PxxxMR"
+				(at 0 3.175 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-3"
+				(at 0 5.715 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.torexsemi.com/file/xc6206/XC6206.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -560,18 +576,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.torexsemi.com/file/xc6220/XC6220.pdf"
-				(at 19.05 -25.4 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "1A, Low Drop-out Voltage Regulator, Fixed Output 3.3V, SOT-23-5"
+			(property "Description" "Positive 60-250mA Low Dropout Regulator, Fixed Output, SOT-23"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -582,7 +587,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "LDO Voltage Regulator 1A"
+			(property "ki_keywords" "Torex LDO Voltage Regulator Fixed Positive"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -593,7 +598,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "SOT?23*"
+			(property "ki_fp_filters" "SOT?23?3*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -604,10 +609,10 @@
 					)
 				)
 			)
-			(symbol "XC6220B331MR_0_1"
+			(symbol "XC6206PxxxMR_0_1"
 				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -5.08)
+					(start -5.08 1.905)
+					(end 5.08 -5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -617,11 +622,11 @@
 					)
 				)
 			)
-			(symbol "XC6220B331MR_1_1"
+			(symbol "XC6206PxxxMR_1_1"
 				(pin power_in line
-					(at -12.7 2.54 0)
-					(length 5.08)
-					(name "VIN"
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -636,10 +641,10 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 -10.16 90)
-					(length 5.08)
-					(name "GND"
+				(pin power_out line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "VO"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -654,10 +659,10 @@
 						)
 					)
 				)
-				(pin input line
-					(at -12.7 -2.54 0)
-					(length 5.08)
-					(name "CE"
+				(pin power_in line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "VI"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -665,43 +670,6 @@
 						)
 					)
 					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 7.62 -2.54 180)
-					(length 5.08)
-					(hide yes)
-					(name "NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 12.7 2.54 180)
-					(length 5.08)
-					(name "VOUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2003,7 +1971,7 @@
 	)
 	(text_box "Convert 3.7-5V power to 3.3V for MCU."
 		(exclude_from_sim no)
-		(at 248.92 90.17 0)
+		(at 251.46 90.17 0)
 		(size 24.13 10.16)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -2229,7 +2197,7 @@
 	)
 	(polyline
 		(pts
-			(xy 248.92 90.17) (xy 237.49 87.63)
+			(xy 251.46 90.17) (xy 240.03 87.63)
 		)
 		(stroke
 			(width 0)
@@ -2306,6 +2274,16 @@
 			(justify left bottom)
 		)
 		(uuid "065b017a-3583-49b7-98b3-521c97b3a2d4")
+	)
+	(label "VDD"
+		(at 247.65 86.36 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "0d181640-fcd9-407a-a546-d1733d3a1c8d")
 	)
 	(label "MISO"
 		(at 127 55.88 180)
@@ -2527,16 +2505,6 @@
 		)
 		(uuid "4521310f-6da2-4e66-90e3-2d44e76205a1")
 	)
-	(label "VCC"
-		(at 224.79 90.17 180)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify right bottom)
-		)
-		(uuid "45cda8e4-ce5c-4fc8-b8b7-4a7ebd660dc5")
-	)
 	(label "SCL"
 		(at 127 38.1 180)
 		(effects
@@ -2567,6 +2535,16 @@
 		)
 		(uuid "551289ee-2c44-4fb2-b16d-3f0a1d058baf")
 	)
+	(label "VCC"
+		(at 232.41 86.36 180)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify right bottom)
+		)
+		(uuid "58fade99-5da0-48b6-a4ad-27330649bf0b")
+	)
 	(label "SCLK"
 		(at 172.72 115.57 180)
 		(effects
@@ -2586,16 +2564,6 @@
 			(justify left bottom)
 		)
 		(uuid "5bff88b2-4d40-4fb3-a448-24ff07299761")
-	)
-	(label "VDD"
-		(at 250.19 85.09 0)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify left bottom)
-		)
-		(uuid "5dcab839-166b-4ee9-a251-5a1282655f91")
 	)
 	(label "BATT_MON"
 		(at 39.37 53.34 180)
@@ -2778,6 +2746,16 @@
 		(uuid "a296708b-b654-4c15-8e94-f8af5a8d0335")
 	)
 	(label "GND"
+		(at 240.03 93.98 270)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify right bottom)
+		)
+		(uuid "a3f9c4ce-5142-48a8-8ea0-109d9fc17130")
+	)
+	(label "GND"
 		(at 25.4 207.01 270)
 		(effects
 			(font
@@ -2826,16 +2804,6 @@
 			(justify right bottom)
 		)
 		(uuid "b08cef36-379b-4186-92c2-bddd1b176ee9")
-	)
-	(label "VCC"
-		(at 224.79 85.09 180)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify right bottom)
-		)
-		(uuid "b2dca8eb-4e3e-4218-83f9-20810b225d96")
 	)
 	(label "MISO"
 		(at 127 113.03 180)
@@ -3007,16 +2975,6 @@
 		)
 		(uuid "ed60be6f-eeda-4bf3-99d2-a60db54df57f")
 	)
-	(label "GND"
-		(at 237.49 97.79 270)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-			(justify right bottom)
-		)
-		(uuid "f4df856a-c8d3-40d9-af69-c1751573190d")
-	)
 	(label "SDA"
 		(at 77.47 68.58 0)
 		(effects
@@ -3075,8 +3033,8 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(in_pos_files no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "0004e120-40c4-4e6a-83f3-f8db315de2b7")
 		(property "Reference" "H2"
@@ -3154,8 +3112,8 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(in_pos_files no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "1aff2bdd-1598-4875-8349-b010d2b146ff")
 		(property "Reference" "H5"
@@ -3247,7 +3205,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "820K"
+		(property "Value" "1M"
 			(at 243.078 46.863 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3282,6 +3240,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 241.3 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17514"
+			(at 241.3 45.72 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3372,6 +3341,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2856799"
+			(at 135.89 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "2f3c20d8-5510-4f34-aa28-83bfeb8b8499")
 		)
@@ -3428,8 +3408,8 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(in_pos_files no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "41972186-0b97-4aa4-b8f9-ceb9d24e6f62")
 		(property "Reference" "H3"
@@ -3566,6 +3546,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2856799"
+			(at 135.89 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "53a31f31-a1c2-49e6-9698-16d72227aec3")
 		)
@@ -3622,8 +3613,8 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(in_pos_files no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "5d137879-7396-4675-9b9d-461c3a430039")
 		(property "Reference" "H6"
@@ -3701,8 +3692,8 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(in_pos_files no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "6c86a218-b498-4998-8280-74630d3fe75b")
 		(property "Reference" "H4"
@@ -3839,6 +3830,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2856799"
+			(at 181.61 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "02f1f2f9-7d17-434a-880c-871721afdde1")
 		)
@@ -3953,6 +3955,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2856799"
+			(at 181.61 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "cf081010-be54-4e87-9b2e-72350f10857e")
 		)
@@ -4002,115 +4015,15 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Linear:XC6220B331MR")
-		(at 237.49 87.63 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "abf6c0d7-b4bb-457c-8292-dc72386510fd")
-		(property "Reference" "U_POW_1"
-			(at 237.49 77.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TLV75733PDYDR"
-			(at 237.49 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 237.49 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.torexsemi.com/file/xc6220/XC6220.pdf"
-			(at 256.54 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "1A, Low Drop-out Voltage Regulator, Fixed Output 3.3V, SOT-23-5"
-			(at 237.49 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22399950"
-			(at 237.49 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "546f816a-ea0d-43fb-b1fe-4ed0f4082626")
-		)
-		(pin "3"
-			(uuid "42bf7c18-4a04-4020-982b-3c25e53fac68")
-		)
-		(pin "4"
-			(uuid "144e126d-d83c-4ad8-9a62-166d23afcbbb")
-		)
-		(pin "2"
-			(uuid "e2485c52-1ba1-45c2-ad83-ed47e99c9a01")
-		)
-		(pin "5"
-			(uuid "b231c3d0-d5a5-488b-af3e-ac73cd3a2db5")
-		)
-		(instances
-			(project "bottom_plate"
-				(path "/b41c5c8d-a6b2-4633-9a6f-a9fc0b4f40ca/ebd9436f-55ad-414e-b8cc-8a07a71cfe92"
-					(reference "U_POW_1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "mcu:holyiot-18010-no-underside")
 		(at 58.42 53.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(in_pos_files no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "ca9f46d7-febb-4258-91cf-0c4470251eb0")
 		(property "Reference" "U_MCU_1"
@@ -4308,7 +4221,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2M"
+		(property "Value" "2.2M"
 			(at 243.078 59.563 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4351,6 +4264,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C26113"
+			(at 241.3 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3eb4fce3-2163-48ba-bedb-e063687b02d5")
 		)
@@ -4374,8 +4298,8 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(in_pos_files no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "f30412a1-1127-4f64-b877-3d48c2e6e968")
 		(property "Reference" "H1"
@@ -4446,6 +4370,101 @@
 		)
 	)
 	(symbol
+		(lib_id "Regulator_Linear:XC6206PxxxMR")
+		(at 240.03 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fbf205d3-8929-4161-8f55-da7aea2f7c35")
+		(property "Reference" "U1"
+			(at 240.03 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "XC6206P332MR"
+			(at 240.03 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-3"
+			(at 240.03 80.645 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.torexsemi.com/file/xc6206/XC6206.pdf"
+			(at 240.03 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Positive 60-250mA Low Dropout Regulator, Fixed Output, SOT-23"
+			(at 240.03 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5446"
+			(at 240.03 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "61d7a712-b6d5-44ce-a646-1b6860722f03")
+		)
+		(pin "3"
+			(uuid "841d8efb-afcc-4b71-972b-2e5c5fe2de01")
+		)
+		(pin "2"
+			(uuid "5ee40257-9dea-4084-aa54-4cfd2557783d")
+		)
+		(instances
+			(project "bottom_plate"
+				(path "/b41c5c8d-a6b2-4633-9a6f-a9fc0b4f40ca/ebd9436f-55ad-414e-b8cc-8a07a71cfe92"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector_Generic_MountingPin:Conn_01x04_MountingPin")
 		(at 134.62 144.78 0)
 		(unit 1)
@@ -4502,6 +4521,17 @@
 			)
 		)
 		(property "Description" "Generic connectable mounting pin connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 134.62 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C51940118"
 			(at 134.62 144.78 0)
 			(hide yes)
 			(show_name no)
