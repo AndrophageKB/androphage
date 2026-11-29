@@ -2928,6 +2928,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 342.9 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e2531c94-d23a-484c-9b9c-fe4626f311d7")
 		)
@@ -3252,6 +3263,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 74.93 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "26"
 			(uuid "ac885faa-9c65-497c-bbb8-8fced43ec707")
 		)
@@ -3400,6 +3422,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 55.88 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 55.88 58.42 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3560,6 +3593,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 33.02 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 33.02 76.2 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4049,6 +4093,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 58.42 71.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "1b4f90ac-ea8f-4c2b-9e6b-4a472751d112")
 		)
@@ -4121,6 +4176,17 @@
 		)
 		(property "Description" "VIK_IN_INTC"
 			(at 302.26 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 303.53 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4482,6 +4548,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 49.53 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "16f98786-3c51-4581-b7ee-59206017f6f3")
 		)
@@ -4551,6 +4628,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 49.53 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
 			(at 49.53 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -5273,6 +5361,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 46.99 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 46.99 73.66 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

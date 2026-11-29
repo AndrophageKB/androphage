@@ -4785,6 +4785,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 39.37 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "11"
 			(uuid "fc8b6f74-0c5a-4859-a50f-32579a2b07f8")
 		)
@@ -4888,6 +4899,17 @@
 			)
 		)
 		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+			(at 293.37 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
 			(at 293.37 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -5012,6 +5034,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 49.53 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
 			(at 49.53 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -5385,6 +5418,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 336.55 115.57 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c08d169b-38f6-481f-a9ff-ebb861131464")
 		)
@@ -5456,6 +5500,17 @@
 		)
 		(property "Description" "Resistor"
 			(at 330.2 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 330.2 40.64 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5547,6 +5602,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 53.34 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "9cfa451b-ec19-4d86-a5d1-3fa40c35f3f7")
 		)
@@ -5621,6 +5687,17 @@
 			)
 		)
 		(property "Description" "16-bit I/O expander, I2C, interrupts, w pull-ups, SSOP-28"
+			(at 74.93 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
 			(at 74.93 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -5871,6 +5948,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 77.47 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "4a3fa484-5b24-405e-8c8f-6bc55c3896bf")
 		)
@@ -6023,6 +6111,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 72.39 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
 			(at 72.39 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -6192,6 +6291,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 53.34 71.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "95c7995b-9f65-482f-ad77-31d8c68a11ed")
 		)
@@ -6307,6 +6417,17 @@
 			)
 		)
 		(property "Package" "F0805"
+			(at 341.63 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
 			(at 341.63 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -6466,6 +6587,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 49.53 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
 			(at 49.53 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -6875,6 +7007,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 58.42 58.42 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "9ee3d4b7-333b-4ddd-908c-bc16b882ca4c")
 		)
@@ -7035,6 +7178,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 330.2 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7ed6790d-f160-4435-ad80-8dbbe53ebdc1")
 		)
@@ -7108,6 +7262,17 @@
 		)
 		(property "Description" "RGB LED, red/cathode/green/blue"
 			(at 72.39 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 72.39 200.66 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7355,6 +7520,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 67.31 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
 			(at 67.31 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -7677,6 +7853,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 40.64 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
 			(at 40.64 73.66 0)
 			(hide yes)
 			(show_name no)
