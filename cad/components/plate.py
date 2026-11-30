@@ -180,16 +180,14 @@ class Plate(Component):
                         )
                         for wire in skirt_wires
                     ]
-                    skirt_sketch = bd.make_face(
-                        bd.trace(
-                            lines=skirt_wires_offset,
-                            line_width=p.Plates.Top.skirt_thickness,
-                        ).edges()
+                    skirt_sketch = bd.trace(
+                        lines=skirt_wires_offset,
+                        line_width=p.Plates.Top.skirt_thickness,
                     )
-                    skirt_sketch &= plate.faces().sort_by(bd.Axis.Z)[0]
+                    skirt_sketch_trimmed = skirt_sketch.face() & plate #.faces().sort_by(bd.Axis.Z)[0]
                     skirt = bd.extrude(
-                        to_extrude=skirt_sketch.face(),
-                        amount=-p.Plates.Top.skirt_height,
+                        to_extrude=skirt_sketch_trimmed.face(),
+                        amount=p.Plates.Top.skirt_height,
                     )
                     plate += skirt
         self.front_center_location = bd.Pos(
@@ -451,17 +449,15 @@ class Plate(Component):
         )
         # Subtract the trackball cutout.
         trackball_location = origin * bd.Pos(Y=p.Trackball.position_y)
-        trackball_cutout = trackball_location * bd.Sphere(
+        trackball_cutout = bd.Sphere(
             radius=p.Trackball.diameter / 2 + p.Trackball.clearance
         )
         from components.btu import BTU
 
         btu = BTU(p, subtract=True, rotation=(180, 0, 0))
-        btu_locations = [
-            trackball_location
-            * bd.Rot(
+        btu_locations = [bd.Rot(
                 0,
-                180 + p.CenterBlock.btu_angles[Y] + p.tent_angle,
+                180 + p.CenterBlock.btu_angles[Y],
                 i * p.CenterBlock.btu_angles[Z],
                 ordering=bd.Extrinsic.XYZ,
             )
@@ -469,7 +465,7 @@ class Plate(Component):
             for i in (1, -1)
         ]
         trackball_cutout += btu_locations * btu
-        return trackball_cutout
+        return trackball_location * bd.Rot(Y=p.tent_angle) * trackball_cutout
 
 
 if __name__ == "__main__":
@@ -487,7 +483,7 @@ if __name__ == "__main__":
         PlateType.TOP: 60,
     }
     plates: list[bd.Part] = []
-    for plate_type in [PlateType.TOP]:  # PlateType:
+    for plate_type in PlateType: # [PlateType.TOP]:  #
         plate = bd.Pos(0, 0, zpos[plate_type]) * Plate(
             p,
             plate_type=plate_type,
@@ -499,8 +495,11 @@ if __name__ == "__main__":
         exporter = bd.ExportDXF()
         exporter.add_shape(export_face)
         exporter.write(f"cad/production/{plate_type}.dxf")
-        bd.export_stl(
-            to_export=bd.extrude(export_face, amount=p.Plates.Switch.thickness),
-            file_path=f"cad/production/{plate_type}.stl",
-        )
+        try:
+            bd.export_stl(
+                to_export=bd.extrude(export_face, amount=p.Plates.Switch.thickness),
+                file_path=f"cad/production/{plate_type}.stl",
+            )
+        except ValueError as err:
+            print(f"Error exporting STL of {plate_type} plate: {err}")
     show(plates, render_joints=True)

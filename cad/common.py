@@ -47,7 +47,9 @@ def approx_equal(value1: float, value2: float, tolerance: float = EPS) -> bool:
 
 
 # Utility Functions
-def seq_to_color(color_seq: Sequence[float | str] | float | str = ()) -> bd.Color:
+def seq_to_color(
+    color_seq: Sequence[float | str] | float | str = (),
+) -> bd.Color:
     if isinstance(color_seq, (float, int, str)):
         return bd.Color(color_seq)
     else:
@@ -150,6 +152,9 @@ class Finger(StrEnum):
 class Half(IntFlag):
     LEFT = auto()
     RIGHT = auto()
+
+
+half_names = {Half.LEFT: "left", Half.RIGHT: "right"}
 
 
 class MagnetShape(StrEnum):

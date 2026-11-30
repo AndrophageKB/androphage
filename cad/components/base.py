@@ -243,4 +243,10 @@ if __name__ == "__main__":
     p = layout.set_derived_parameters(
         parameters.load_parameters("cad/assets/androphage.yaml")
     )
-    show(Base(p, mirror=False), render_joints=True)
+    bases: dict[Half, bd.Part] = {}
+    for half in Half:
+        base = Base(p, mirror=(half==Half.RIGHT))
+        base.label = f"Base {half_names[half].title()}"
+        bd.export_stl(base, f"cad/production/base_{half_names[half]}.stl")
+        bases[half] = base
+    show(*bases.values(), render_joints=True)

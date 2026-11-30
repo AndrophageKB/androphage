@@ -591,7 +591,7 @@ Plates:
     edge: 4.5
     radius_outer: 2
     skirt_thickness: *min_wall_thickness
-    thickness: *min_wall_thickness
+    thickness: *pcb_thickness
   Top:
     visible: true
     add_center: true

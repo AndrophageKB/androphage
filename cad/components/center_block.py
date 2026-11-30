@@ -131,18 +131,21 @@ class CenterBlock(Component):
         center_block -= self._sensor_location() * TrackballSensor(
             parameters=self.parameters, mode=bd.Mode.SUBTRACT
         )
-        center_block -= self._btu_locations() * BTU(
+        # Subtract trackball clearance.
+        trackball_location = self._trackball_location()
+        center_block -= trackball_location * bd.Sphere(
+            radius=p.Trackball.diameter / 2 + p.Trackball.clearance
+        )
+        center_block -= trackball_location * bd.Cylinder(
+            radius=p.CenterBlock.trackball_cutout_radius,
+            height=BIG,
+        )
+        # Subtract BTU sockets.
+        btu_locations = self._btu_locations()
+        center_block -= btu_locations * BTU(
             parameters=self.parameters,
             subtract=True,
             rotation=(180, 0, 0),
-        )
-        # Subtract trackball clearance.
-        center_block -= self._trackball_location() * bd.Sphere(
-            radius=p.Trackball.diameter / 2 + p.Trackball.clearance
-        )
-        center_block -= self._trackball_location() * bd.Cylinder(
-            radius=p.CenterBlock.trackball_cutout_radius,
-            height=BIG,
         )
         # Subtract cutout for magnetic connector.
         magnetic_connector_location = bd.Pos(p.MagneticConnector.position)
@@ -422,7 +425,7 @@ if __name__ == "__main__":
     from ocp_vscode import show
 
     p = layout.set_derived_parameters(
-        parameters.load_parameters("cad/androphage.yaml")
+        parameters.load_parameters("cad/assets/androphage.yaml")
     )
     show(
         # bd.Rot(Y=180+p.tent_angle) *
