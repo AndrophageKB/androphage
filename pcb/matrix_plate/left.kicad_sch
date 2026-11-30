@@ -2849,6 +2849,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 227.33 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a73f8bb0-48d4-47df-a3ca-36e438714944")
 		)
@@ -2896,7 +2907,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_NO_E-Switch_TL3301NxxxxxG"
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
 			(at 342.9 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2928,7 +2939,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C318884"
 			(at 342.9 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -3019,6 +3030,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 209.55 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c5329f49-7abf-4571-aaaa-6335a166fbc4")
 		)
@@ -3099,6 +3121,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 245.11 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9bcc46c4-d7cd-4d8b-896e-a9064005bd48")
 		)
@@ -3169,6 +3202,17 @@
 			)
 		)
 		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 156.21 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C81598"
 			(at 156.21 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -3263,7 +3307,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C506653"
 			(at 74.93 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -3431,7 +3475,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C17414"
 			(at 55.88 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -3522,6 +3566,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 209.55 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8077e8b0-1ce8-4b0a-a14e-1a4d3e44a736")
 		)
@@ -3602,7 +3657,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C17414"
 			(at 33.02 76.2 90)
 			(hide yes)
 			(show_name no)
@@ -3693,6 +3748,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 156.21 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6d99b5d8-4dc6-4cd1-8687-5f3c8efb650e")
 		)
@@ -3763,6 +3829,17 @@
 			)
 		)
 		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 227.33 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C81598"
 			(at 227.33 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -3853,6 +3930,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 209.55 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ca8128f8-e6d6-49ed-8155-59db334bc6a2")
 		)
@@ -3923,6 +4011,17 @@
 			)
 		)
 		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 227.33 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C81598"
 			(at 227.33 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4013,6 +4112,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 173.99 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "040961d3-cd87-4294-b0ff-34889f0fa13b")
 		)
@@ -4093,7 +4203,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C17414"
 			(at 58.42 71.12 90)
 			(hide yes)
 			(show_name no)
@@ -4185,7 +4295,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C2856799"
 			(at 303.53 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -4309,6 +4419,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 191.77 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "120aa1c2-1900-4aad-9bd6-6566c60decd2")
 		)
@@ -4379,6 +4500,17 @@
 			)
 		)
 		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 173.99 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C81598"
 			(at 173.99 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4469,6 +4601,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 191.77 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "50a972ff-330d-4de3-82d7-6873270ec06b")
 		)
@@ -4548,7 +4691,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C17414"
 			(at 49.53 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -4638,7 +4781,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C17414"
 			(at 49.53 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -4729,6 +4872,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 173.99 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ea298565-31d7-45ad-bf23-95aa22e9902c")
 		)
@@ -4799,6 +4953,17 @@
 			)
 		)
 		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 191.77 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C81598"
 			(at 191.77 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -4889,6 +5054,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 156.21 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9d831334-61d9-4602-84ba-7351f51cce33")
 		)
@@ -4959,6 +5135,17 @@
 			)
 		)
 		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 245.11 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C81598"
 			(at 245.11 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -5049,6 +5236,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 191.77 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "686a2a7f-061b-4fe8-bbcd-316cb4e0c17d")
 		)
@@ -5119,6 +5317,17 @@
 			)
 		)
 		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 227.33 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C81598"
 			(at 227.33 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -5209,6 +5418,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C81598"
+			(at 173.99 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "66fe301d-a1a5-4171-a5b1-46eb9b0e28e5")
 		)
@@ -5279,6 +5499,17 @@
 			)
 		)
 		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 245.11 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C81598"
 			(at 245.11 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -5370,7 +5601,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C17414"
 			(at 46.99 73.66 90)
 			(hide yes)
 			(show_name no)
@@ -5451,6 +5682,17 @@
 			)
 		)
 		(property "Description" "Push button switch, normally open, two pins, 45° tilted"
+			(at 209.55 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C81598"
 			(at 209.55 52.07 0)
 			(hide yes)
 			(show_name no)
