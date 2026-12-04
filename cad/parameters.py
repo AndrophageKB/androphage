@@ -213,6 +213,8 @@ class SwitchPlate(Plate):
     chip_width: float
     clearance: float
     edge: float
+    ffc_position_y: float
+    ffc_size: vector2
     skirt_thickness: float
     center_width: float = 0
     position_z: float = 0

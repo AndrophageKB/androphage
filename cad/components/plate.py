@@ -128,6 +128,13 @@ class Plate(Component):
                     to_extrude=skirt_sketch,
                     amount=-p.Switch.model.plate_thickness,
                 )
+                plate = (
+                    bd.Pos(
+                        Z=p.Switch.model.plate_thickness
+                        - p.Plates.Switch.thickness
+                    )
+                    * plate
+                )
             case PlateType.TOP:
                 plate -= self._hinge_cutouts(plate)
                 trackball_cutout = self._trackball_cutout(plate)
@@ -184,7 +191,9 @@ class Plate(Component):
                         lines=skirt_wires_offset,
                         line_width=p.Plates.Top.skirt_thickness,
                     )
-                    skirt_sketch_trimmed = skirt_sketch.face() & plate #.faces().sort_by(bd.Axis.Z)[0]
+                    skirt_sketch_trimmed = (
+                        skirt_sketch.face() & plate
+                    )  # .faces().sort_by(bd.Axis.Z)[0]
                     skirt = bd.extrude(
                         to_extrude=skirt_sketch_trimmed.face(),
                         amount=p.Plates.Top.skirt_height,
@@ -259,6 +268,7 @@ class Plate(Component):
                     for face in (
                         self.faces()
                         .filter_by(-bd.Axis.Z)
+                        .filter_by(bd.GeomType.PLANE)
                         .filter_by(
                             lambda f: (
                                 abs(f.area - pi * p.Magnet.size[R] ** 2) < EPS
@@ -455,7 +465,8 @@ class Plate(Component):
         from components.btu import BTU
 
         btu = BTU(p, subtract=True, rotation=(180, 0, 0))
-        btu_locations = [bd.Rot(
+        btu_locations = [
+            bd.Rot(
                 0,
                 180 + p.CenterBlock.btu_angles[Y],
                 i * p.CenterBlock.btu_angles[Z],
@@ -483,7 +494,7 @@ if __name__ == "__main__":
         PlateType.TOP: 60,
     }
     plates: list[bd.Part] = []
-    for plate_type in PlateType: # [PlateType.TOP]:  #
+    for plate_type in PlateType:  # [PlateType.TOP]:  #
         plate = bd.Pos(0, 0, zpos[plate_type]) * Plate(
             p,
             plate_type=plate_type,
@@ -497,7 +508,9 @@ if __name__ == "__main__":
         exporter.write(f"cad/production/{plate_type}.dxf")
         try:
             bd.export_stl(
-                to_export=bd.extrude(export_face, amount=p.Plates.Switch.thickness),
+                to_export=bd.extrude(
+                    export_face, amount=p.Plates.Switch.thickness
+                ),
                 file_path=f"cad/production/{plate_type}.stl",
             )
         except ValueError as err:

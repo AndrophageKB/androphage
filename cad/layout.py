@@ -314,6 +314,14 @@ def build_plate_outline(
                     rotation=p.Plates.Switch.button_rotation,
                     mode=bd.Mode.SUBTRACT,
                 )
+            with bd.Locations(
+                hinge_front_loc * bd.Pos(Y=p.Plates.Switch.ffc_position_y)
+            ):
+                ffc_cutout = bd.Rectangle(  # noqa: F841
+                    *p.Plates.Switch.ffc_size,
+                    align=Align.RightFront[:2],
+                    mode=bd.Mode.SUBTRACT,
+                )
     return sketch.face()
 
 

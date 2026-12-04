@@ -77,6 +77,45 @@ colors:
   # Note: CSS 'DarkGray' is more of a light-medium gray.
   pcb_color: &pcb_color [0x202020, 1]
 
+# ---- Battery Options
+Battery_Options:
+  # 401230 lithium polymer 120mAh
+  # yaml-language-server-disable Unused anchor
+  401230: &401230
+    visible: true
+    color: *silver
+    half: 2 # 0 = neither, 1 = left, 2 = right, 3 = both
+    fillet_radius: 1
+    position: [-2.0, 2.2, 11.05]
+    size: [12, 30, 4.0]
+  # 601230 lithium polymer 200mAh
+  # yaml-language-server-disable Unused anchor
+  601230: &601230
+    visible: true
+    color: *silver
+    half: 2 # 0 = neither, 1 = left, 2 = right, 3 = both
+    fillet_radius: 1
+    position: [-2.8, 2.2, 12.05]
+    size: [12, 30, 6.0]
+  # 801230 lithium polymer 260mAh
+  # yaml-language-server-disable Unused anchor
+  801230: &801230
+    visible: true
+    color: *silver
+    half: 2 # 0 = neither, 1 = left, 2 = right, 3 = both
+    fillet_radius: 1
+    position: [-3.3, 2.2, 13.05]
+    size: [12, 30, 8.0]
+  # 10280 lithium ion 200mAh
+  # yaml-language-server-disable Unused anchor
+  10280: &10280
+    visible: true
+    color: *silver
+    half: 2 # 0 = neither, 1 = left, 2 = right, 3 = both
+    fillet_radius: 4.999
+    position: [-2.5, 2.2, 14.05]
+    size: [10, 28, 10]
+
 # ---- BTU Options ----
 BTU_Options:
   # yaml-language-server-disable Unused anchor
@@ -434,14 +473,7 @@ Base:
   trackball_case_round: false
   waist_point: [-22, 35, 0]
   wall_thickness: *wall_thickness
-Battery:
-  visible: true
-  color: *silver
-  half: 2 # 0 = neither, 1 = left, 2 = right, 3 = both
-  # 401230 LiPo 120mAh
-  fillet_radius: 1
-  position: [-2.0, 2.2, 11.05]
-  size: [12, 30, 4.0]
+Battery: *601230
 BTU: *VCN310
 CenterBlock:
   visible: true
@@ -568,7 +600,7 @@ Plates:
     screw: *M2
     # FR4 (PCB) bottom plate
     color: *pcb_color
-    thickness: 3.2 #*pcb_thickness
+    thickness: 2.8 # pcb_thickness + 1.2 mm screw head height
   PCB:
     visible: true
     add_center: false
@@ -589,9 +621,11 @@ Plates:
     clearance: 0.5 # Must be less than Frame.lip_depth
     color: *black # Nylon
     edge: 4.5
+    ffc_position_y: 10
+    ffc_size: [10, 13]
     radius_outer: 2
     skirt_thickness: *min_wall_thickness
-    thickness: *pcb_thickness
+    thickness: *min_wall_thickness # *pcb_thickness
   Top:
     visible: true
     add_center: true
@@ -601,7 +635,7 @@ Plates:
     radius_outer: 2
     screen_cutout: true
     screen_radius: 1
-    skirt_height: 5
+    skirt_height: 4
     skirt_thickness: *wall_thickness
     thickness: *wall_thickness
     thumb_cutout_fillet: false
