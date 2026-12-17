@@ -494,25 +494,27 @@ if __name__ == "__main__":
         PlateType.TOP: 60,
     }
     plates: list[bd.Part] = []
-    for plate_type in PlateType:  # [PlateType.TOP]:  #
-        plate = bd.Pos(0, 0, zpos[plate_type]) * Plate(
-            p,
-            plate_type=plate_type,
-            draft_center=(plate_type == PlateType.TOP),
-            # mirror=True
-        )
-        plates.append(plate)
-        export_face = plate.faces().sort_by(bd.Axis.Z)[-1]
-        exporter = bd.ExportDXF()
-        exporter.add_shape(export_face)
-        exporter.write(f"cad/production/{plate_type}.dxf")
-        try:
-            bd.export_stl(
-                to_export=bd.extrude(
-                    export_face, amount=p.Plates.Switch.thickness
-                ),
-                file_path=f"cad/production/{plate_type}.stl",
+    for mirror in (False, True):
+        for plate_type in PlateType:
+            plate = bd.Pos(0, 0, zpos[plate_type]) * Plate(
+                p,
+                plate_type=plate_type,
+                draft_center=(plate_type == PlateType.TOP),
+                mirror=mirror,
             )
-        except ValueError as err:
-            print(f"Error exporting STL of {plate_type} plate: {err}")
+            plates.append(plate)
+            export_face = plate.faces().sort_by(bd.Axis.Z)[-1]
+            exporter = bd.ExportDXF()
+            exporter.add_shape(export_face)
+            exporter.write(f"cad/production/{plate_type}.dxf")
+            try:
+                bd.export_stl(
+                    to_export=plate,
+                    file_path=(
+                        f"cad/production/{plate_type}_"
+                        f"{'right' if mirror else 'left'}.stl"
+                    ),
+                )
+            except ValueError as err:
+                print(f"Error exporting STL of {plate_type} plate: {err}")
     show(plates, render_joints=True)
